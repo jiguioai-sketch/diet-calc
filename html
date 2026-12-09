@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Dr. Hasi Bagadia</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:#2e7d6f;--primary-light:#3fa38f;--primary-xlight:#e8f5f3;
+  --accent:#f0a500;--accent-light:#fff8e6;
+  --danger:#e05a5a;--danger-light:#fdeaea;
+  --success:#3ab26a;--success-light:#e8f7ee;
+  --info:#3a8db2;--info-light:#e6f3f8;
+  --bg:#f4f7f6;--card:#fff;--text:#1a2e2b;--text-muted:#6b8480;
+  --border:#dde9e6;--shadow:0 4px 20px rgba(46,125,111,.10);
+  --radius:16px;--radius-sm:10px;--font:'Segoe UI',system-ui,sans-serif;
+}
+[data-theme="dark"]{--bg:#0f1e1b;--card:#182824;--text:#e2efec;--text-muted:#7fa89f;--border:#243b36;--shadow:0 4px 20px rgba(0,0,0,.35);--primary-xlight:#1a3330;--accent-light:#2a2010;--success-light:#0f2a1a;--danger-light:#2a0f0f;--info-light:#0f1e2a;}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--primary-light);border-radius:99px}
+.page{display:none}.page.active{display:block}
+.header{background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;position:sticky;top:0;z-index:200;box-shadow:0 2px 16px rgba(46,125,111,.25)}
+.header-inner{max-width:1400px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.header-brand{display:flex;align-items:center;gap:10px;cursor:pointer;flex-shrink:0}
+.logo-img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.4);flex-shrink:0;background:rgba(255,255,255,.1)}
+.header-title{font-size:clamp(13px,2.5vw,17px);font-weight:700;line-height:1.2}
+.header-sub{font-size:10px;opacity:.85}
+.header-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.datetime-badge{background:rgba(255,255,255,.15);border-radius:8px;padding:4px 9px;font-size:11px;white-space:nowrap}
+@media(max-width:480px){.datetime-badge{display:none}}
+.dark-toggle{background:rgba(255,255,255,.15);border:none;border-radius:8px;padding:6px 9px;cursor:pointer;color:#fff;font-size:14px;font-family:var(--font)}
+.nav-btn{background:rgba(255,255,255,.15);border:none;border-radius:8px;padding:6px 11px;cursor:pointer;color:#fff;font-size:12px;font-weight:600;font-family:var(--font);white-space:nowrap}
+.nav-btn:hover,.nav-btn.active-nav{background:rgba(255,255,255,.3)}
+.container{max-width:1400px;margin:0 auto;padding:18px 14px 60px}
+.grid-2{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:900px){.grid-2{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border);overflow:hidden}
+.card-header{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;background:var(--primary-xlight)}
+.card-header .icon{width:30px;height:30px;border-radius:8px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.card-header h2{font-size:13px;font-weight:700;color:var(--primary);flex:1}
+.card-body{padding:16px}
+.form-group{margin-bottom:13px}
+label{display:block;font-size:11px;font-weight:600;color:var(--text-muted);margin-bottom:4px}
+input,select,textarea{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:13px;font-family:var(--font);background:var(--card);color:var(--text);outline:none;transition:border-color .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(46,125,111,.1)}
+input.error,select.error{border-color:var(--danger);background:var(--danger-light)}
+.error-msg{font-size:11px;color:var(--danger);margin-top:3px;display:none}.error-msg.show{display:block}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.form-row{grid-template-columns:1fr}}
+.height-toggle{display:flex;gap:7px;margin-bottom:7px}
+.ht-opt{display:flex;align-items:center;gap:5px;cursor:pointer;font-size:12px;font-weight:600;color:var(--text-muted);padding:5px 10px;border-radius:8px;border:1.5px solid var(--border);background:var(--card)}
+.ht-opt input[type=radio]{width:auto;padding:0;margin:0}
+.ht-opt.selected{border-color:var(--primary);color:var(--primary);background:var(--primary-xlight)}
+.height-cm-group,.height-fi-group{display:none}.height-cm-group.active,.height-fi-group.active{display:block}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border:none;border-radius:var(--radius-sm);font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font);transition:all .15s}
+.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:var(--primary-light);transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--primary);border:1.5px solid var(--primary)}.btn-outline:hover{background:var(--primary-xlight)}
+.btn-danger{background:var(--danger);color:#fff}.btn-danger:hover{background:#c94848}
+.btn-accent{background:var(--accent);color:#fff}.btn-accent:hover{background:#d4920a}
+.btn-success{background:var(--success);color:#fff}
+.btn-sm{padding:5px 10px;font-size:11px}
+.btn-group{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.btn:active{transform:scale(.97)}
+@media(max-width:600px){.btn-group{flex-direction:column}.btn-group .btn{width:100%;justify-content:center}}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+@media(max-width:480px){.stat-grid{grid-template-columns:repeat(2,1fr)}}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;text-align:center;position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--primary)}
+.stat-card.green::before{background:var(--success)}.stat-card.orange::before{background:var(--accent)}.stat-card.blue::before{background:var(--info)}
+.s-label{font-size:10px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px}
+.s-kcal{font-size:20px;font-weight:900;color:var(--primary);line-height:1}
+.stat-card.green .s-kcal{color:var(--success)}.stat-card.orange .s-kcal{color:var(--accent)}.stat-card.blue .s-kcal{color:var(--info)}
+.s-kcal-unit{font-size:10px;color:var(--text-muted);font-weight:600;margin:3px 0}
+.s-grams{font-size:11px;color:var(--text-muted);background:var(--primary-xlight);border-radius:5px;padding:2px 7px;display:inline-block;margin-top:3px}
+.plan-workspace{display:grid;grid-template-columns:1fr 340px;gap:14px}
+@media(max-width:1100px){.plan-workspace{grid-template-columns:1fr}}
+.plan-chart-wrap{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden}
+.plan-chart-header{background:var(--primary);color:#fff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.plan-chart-header h2{font-size:15px;font-weight:800}.plan-chart-header p{font-size:11px;opacity:.88;margin-top:2px}
+.plan-chart-meta{text-align:right;font-size:11px;opacity:.88}
+.plan-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.plan-table th{padding:9px 8px;font-size:11px;font-weight:800;text-align:left;border-bottom:2px solid var(--border)}
+.plan-table td{padding:0;border-bottom:1px solid var(--border);border-right:1px solid var(--border);vertical-align:top}
+.plan-table td:last-child{border-right:none}
+.day-cell{padding:9px 8px;border-right:2px solid var(--primary);background:var(--primary-xlight);white-space:nowrap;width:85px}
+.day-name{font-weight:800;color:var(--primary);font-size:12px}.day-date{font-size:10px;color:var(--text-muted);margin-top:2px}
+.day-reset-btn{display:block;margin-top:5px;padding:2px 6px;font-size:10px;font-weight:700;color:var(--danger);background:var(--danger-light);border:1px solid var(--danger);border-radius:5px;cursor:pointer}
+.day-reset-btn:hover{background:var(--danger);color:#fff}
+.meal-view-cell{min-height:56px;padding:6px 7px;cursor:pointer;font-size:11px;line-height:1.6;color:var(--text)}
+.meal-view-cell:hover{background:var(--primary-xlight)}
+.meal-view-cell .item-line{padding:2px 0;border-bottom:1px dashed var(--border);display:flex;align-items:flex-start;gap:3px}
+.meal-view-cell .item-line:last-child{border-bottom:none}
+.meal-view-cell .item-dot{color:var(--primary);font-size:9px;margin-top:3px;flex-shrink:0}
+.meal-view-cell .empty-hint{color:var(--text-muted);font-size:10px;font-style:italic}
+.meal-edit-ta{display:none;width:100%;border:none;border-top:2px solid var(--primary);padding:7px;font-size:11px;font-family:var(--font);background:var(--primary-xlight);color:var(--text);resize:none;line-height:1.6;outline:none}
+.plan-footer-note{padding:7px 12px;font-size:10px;color:var(--text-muted);border-top:1px solid var(--border);text-align:center}
+.food-panel{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow);display:flex;flex-direction:column;max-height:76vh;position:sticky;top:72px}
+@media(max-width:1100px){.food-panel{max-height:none;position:relative;top:0}}
+.food-panel-header{padding:11px 13px;border-bottom:1px solid var(--border);background:var(--primary-xlight);border-radius:var(--radius) var(--radius) 0 0;flex-shrink:0}
+.food-panel-header h3{font-size:12px;font-weight:700;color:var(--primary)}.food-panel-header p{font-size:10px;color:var(--text-muted);margin-top:2px}
+.food-panel-search{padding:7px 9px;border-bottom:1px solid var(--border);flex-shrink:0;position:relative}
+.food-panel-search input{padding:6px 9px 6px 28px;font-size:11px;border-radius:7px}
+.food-panel-search .sp-icon{position:absolute;left:17px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:12px;pointer-events:none}
+.food-panel-cats{padding:5px 9px;border-bottom:1px solid var(--border);display:flex;gap:4px;flex-wrap:wrap;flex-shrink:0}
+.fp-cat{padding:3px 8px;border-radius:99px;border:1.5px solid var(--border);background:var(--card);color:var(--text-muted);font-size:10px;font-weight:600;cursor:pointer;white-space:nowrap}
+.fp-cat.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.food-panel-list{overflow-y:auto;flex:1;padding:3px 0}
+.food-item-row{padding:6px 11px;display:flex;align-items:center;gap:6px;cursor:pointer;border-bottom:1px solid var(--border)}
+.food-item-row:last-child{border:none}.food-item-row:hover{background:var(--primary-xlight)}
+.fi-name{font-size:11px;font-weight:600;color:var(--text);flex:1;min-width:0}.fi-portion{font-size:9px;color:var(--text-muted)}
+.fi-cal{font-size:10px;font-weight:800;color:var(--primary);white-space:nowrap}
+.fi-add-btn{background:var(--primary-xlight);border:none;border-radius:5px;padding:3px 7px;font-size:10px;font-weight:700;color:var(--primary);cursor:pointer;white-space:nowrap;flex-shrink:0}
+.fi-add-btn:hover{background:var(--primary);color:#fff}
+.copy-hint{font-size:11px;color:var(--text-muted);padding:10px 11px;text-align:center}
+.focused-indicator{background:var(--accent-light);border:1px solid var(--accent);border-radius:8px;padding:7px 11px;font-size:12px;color:var(--text);margin-bottom:9px;display:none}
+.focused-indicator.show{display:block}
+.bmi-bar{height:10px;border-radius:99px;background:linear-gradient(90deg,#3ab26a 0%,#f0a500 40%,#e05a5a 100%);position:relative;margin:10px 0}
+.bmi-marker{position:absolute;top:-5px;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--primary);box-shadow:0 2px 8px rgba(0,0,0,.2);transform:translateX(-50%)}
+.bmi-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--text-muted)}
+.ring-wrap{display:flex;justify-content:center;margin:8px 0}
+.ring-svg{transform:rotate(-90deg)}.ring-bg{fill:none;stroke:var(--border);stroke-width:8}.ring-fg{fill:none;stroke:var(--primary);stroke-width:8;stroke-linecap:round;stroke-dasharray:282;stroke-dashoffset:282}
+.ring-label{text-anchor:middle;dominant-baseline:central;font-size:13px;font-weight:800;fill:var(--primary)}.ring-sub{font-size:9px;fill:var(--text-muted)}
+.advice-box{border-left:4px solid var(--accent);border-radius:var(--radius-sm);padding:11px 13px;margin-top:9px;font-size:12px;line-height:1.7;background:var(--accent-light);color:var(--text)}
+.advice-box.green{background:var(--success-light);border-color:var(--success)}.advice-box.blue{background:var(--info-light);border-color:var(--info)}.advice-box.purple{background:#f5eeff;border-color:#9b59b6}
+.section-title{font-size:16px;font-weight:800;color:var(--text);margin:22px 0 11px;display:flex;align-items:center;gap:10px}
+.section-title::after{content:'';flex:1;height:1.5px;background:var(--border)}
+.meal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+@media(max-width:480px){.meal-grid{grid-template-columns:1fr 1fr}}
+.meal-card{border-radius:var(--radius-sm);border:1px solid var(--border);overflow:hidden}
+.meal-card-head{padding:9px 13px;color:#fff;display:flex;align-items:center;gap:7px;font-weight:700;font-size:12px}
+.m1 .meal-card-head{background:linear-gradient(135deg,#ff9a56,#ffb347)}.m2 .meal-card-head{background:linear-gradient(135deg,#43c6ac,#2e7d6f)}
+.m3 .meal-card-head{background:linear-gradient(135deg,#f7971e,#ffd200)}.m4 .meal-card-head{background:linear-gradient(135deg,#7f53ac,#647dee)}
+.meal-card-body{padding:11px 13px;background:var(--card)}
+.meal-macro-row{display:flex;align-items:center;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border)}.meal-macro-row:last-of-type{border:none}
+.meal-macro-key{font-size:11px;color:var(--text-muted);font-weight:600}.meal-macro-kcal{font-size:12px;font-weight:800;color:var(--text)}.meal-macro-g{font-size:10px;color:var(--text-muted)}
+.meal-foods{margin-top:7px;font-size:11px;color:var(--text-muted);line-height:1.6;background:var(--primary-xlight);border-radius:7px;padding:5px 7px}
+.ex-grid{display:grid;gap:12px}
+.ex-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;display:flex;gap:14px;align-items:flex-start;box-shadow:var(--shadow)}
+.ex-icon-wrap{flex-shrink:0;width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:var(--primary);border-radius:12px;font-size:24px}
+.ex-content{flex:1;min-width:0}
+.ex-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.ex-day{font-weight:800;font-size:11px;color:var(--primary)}.ex-name{font-weight:800;font-size:14px;color:var(--text)}
+.ex-tags{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+.ex-tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:10px;font-weight:700}
+.tag-cardio{background:#fdeaea;color:#e05a5a}.tag-strength{background:#e6f3f8;color:#3a8db2}.tag-yoga{background:#f3e8ff;color:#7f53ac}
+.tag-rest{background:#e8f7ee;color:#3ab26a}.tag-walk{background:#fff8e6;color:#c88a00}.tag-hiit{background:#fdeaea;color:#c94848}.tag-kcal{background:var(--primary-xlight);color:var(--primary)}
+.ex-detail-view{font-size:12px;color:var(--text-muted);line-height:1.7;background:var(--primary-xlight);border-radius:8px;padding:8px 10px;white-space:pre-wrap}
+.ex-detail-edit{display:none;width:100%;padding:8px 10px;border:1.5px solid var(--primary);border-radius:8px;font-size:12px;font-family:var(--font);background:var(--card);color:var(--text);resize:vertical;line-height:1.7;outline:none;min-height:80px}
+.ex-edit-btn{padding:4px 10px;font-size:11px;font-weight:700;border:1.5px solid var(--border);border-radius:7px;background:var(--card);color:var(--text-muted);cursor:pointer;font-family:var(--font)}
+.ex-edit-btn:hover{border-color:var(--primary);color:var(--primary)}
+.ex-save-btn{padding:4px 10px;font-size:11px;font-weight:700;border:none;border-radius:7px;background:var(--success);color:#fff;cursor:pointer;font-family:var(--font);display:none}
+.ex-actions{display:flex;gap:6px;margin-top:8px}
+.tab-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:11px}
+.tab-btn{padding:5px 11px;border-radius:99px;border:1.5px solid var(--border);background:var(--card);color:var(--text-muted);font-size:12px;font-weight:600;cursor:pointer}
+.tab-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.search-bar{position:relative;margin-bottom:11px}.search-bar input{padding-left:32px}
+.search-bar .s-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:13px;pointer-events:none}
+.table-wrap{overflow-x:auto;border-radius:var(--radius-sm);border:1px solid var(--border)}
+table.food-db-table{width:100%;border-collapse:collapse;min-width:500px;font-size:12px}
+table.food-db-table thead th{background:var(--primary);color:#fff;padding:8px 11px;text-align:left;font-weight:700;font-size:11px;text-transform:uppercase}
+table.food-db-table tbody tr{border-bottom:1px solid var(--border)}table.food-db-table tbody tr:hover{background:var(--primary-xlight)}
+table.food-db-table tbody td{padding:8px 11px;color:var(--text)}
+.patient-hero{background:linear-gradient(135deg,var(--primary),var(--primary-light));border-radius:var(--radius);padding:18px;color:#fff;margin-bottom:14px;display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.patient-hero .avatar{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.2);border:3px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.patient-hero h1{font-size:17px;font-weight:800}
+.progress-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.chip{background:rgba(255,255,255,.18);border-radius:7px;padding:4px 9px;font-size:11px;font-weight:600}
+.log-table{width:100%;border-collapse:collapse;font-size:12px}
+.log-table th{background:var(--primary);color:#fff;padding:7px 11px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase}
+.log-table td{padding:7px 11px;border-bottom:1px solid var(--border);color:var(--text)}
+.log-table tr:hover td{background:var(--primary-xlight)}
+.delta-pos{color:var(--success);font-weight:700}.delta-neg{color:var(--danger);font-weight:700}
+.record-list{display:grid;gap:8px}
+.record-item{background:var(--primary-xlight);border:1px solid var(--border);border-radius:var(--radius-sm);padding:11px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.record-item:hover{border-color:var(--primary)}
+@media(max-width:500px){.record-item{flex-direction:column;align-items:flex-start}.record-item>div:last-child{width:100%;display:flex;gap:6px;flex-wrap:wrap}.record-item .btn{flex:1;justify-content:center}}
+#toast-container{position:fixed;bottom:18px;right:14px;z-index:9999;display:flex;flex-direction:column;gap:6px}
+.toast{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 14px;box-shadow:0 8px 24px rgba(0,0,0,.15);font-size:12px;font-weight:600;display:flex;align-items:center;gap:7px;animation:slideIn .3s ease;max-width:260px}
+.toast.success{border-left:4px solid var(--success)}.toast.error{border-left:4px solid var(--danger)}.toast.info{border-left:4px solid var(--info)}
+@keyframes slideIn{from{opacity:0;transform:translateX(50px)}to{opacity:1;transform:translateX(0)}}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:500;display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}
+.modal-overlay.show{display:flex}
+.modal{background:var(--card);border-radius:var(--radius);padding:22px;max-width:380px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.modal h3{font-size:14px;font-weight:800;margin-bottom:7px}.modal p{font-size:13px;color:var(--text-muted);margin-bottom:14px;line-height:1.6}
+.footer{text-align:center;font-size:11px;color:var(--text-muted);padding:11px;border-top:1px solid var(--border);background:var(--card);margin-top:22px}
+#results-section{display:none}#results-section.visible{display:block}
+.pat-next-plan-wrap{margin-top:16px}
+body.app-locked>*:not(#loginOverlay){visibility:hidden}
+#loginOverlay{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a3330,#0f1e1b);padding:20px}
+.login-box{background:var(--card);border-radius:18px;padding:34px 30px;max-width:380px;width:100%;box-shadow:0 25px 60px rgba(0,0,0,.4);text-align:center}
+.login-box .li-logo{width:62px;height:62px;border-radius:50%;margin:0 auto 14px;display:block;border:2px solid var(--primary-xlight)}
+.login-box h2{font-size:18px;font-weight:800;color:var(--primary);margin-bottom:3px}
+.login-box p{font-size:12px;color:var(--text-muted);margin-bottom:20px}
+.login-box .form-group{text-align:left}
+.login-box .err-login{font-size:12px;color:var(--danger);margin-top:8px;display:none}
+.login-box .err-login.show{display:block}
+.login-box .btn{width:100%;justify-content:center;padding:11px;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="loginOverlay">
+  <div class="login-box">
+    <img class="li-logo" id="loginLogoImg" alt="Dr. Hasi"/>
+    <h2>Dr. Hasi Bagadia</h2>
+    <p>Diet and Exercise Planner &mdash; Please sign in</p>
+    <div class="form-group"><label>Username</label><input type="text" id="loginUser" placeholder="Username" autocomplete="username"/></div>
+    <div class="form-group"><label>Password</label><input type="password" id="loginPass" placeholder="Password" autocomplete="current-password"/></div>
+    <div class="err-login" id="loginErr">Incorrect username or password.</div>
+    <button class="btn btn-primary" onclick="attemptLogin()">&#128274; Sign In</button>
+  </div>
+</div>
+<header class="header">
+  <div class="header-inner">
+    <div class="header-brand" onclick="showPage('main')">
+      <div style="position:relative;flex-shrink:0">
+        <img class="logo-img" id="logoImg" alt="Dr. Hasi"/>
+        <button onclick="event.stopPropagation();document.getElementById('logoUpload').click()" title="Change logo" style="position:absolute;bottom:-2px;right:-2px;width:18px;height:18px;border-radius:50%;background:#fff;border:1.5px solid var(--primary);cursor:pointer;font-size:10px;display:flex;align-items:center;justify-content:center;padding:0;color:var(--primary)">&#9998;</button>
+        <input type="file" id="logoUpload" accept="image/*" style="display:none" onchange="handleLogoUpload(event)"/>
+      </div>
+      <div>
+        <div class="header-title">Dr. Hasi Bagadia</div>
+        <div class="header-sub">Diet and Nutritionist</div>
+        <div class="header-sub" style="font-size:9px;opacity:.7">Calc, Diet and Exercise Planner</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="nav-btn active-nav" id="nav-main" onclick="showPage('main')">&#127968; Main</button>
+      <button class="nav-btn" id="nav-food" onclick="showPage('food')">&#129367; Food DB</button>
+      <button class="nav-btn" onclick="downloadBackup()" title="Download a backup of all patient records, logs and plans" style="background:rgba(255,255,255,.25)">&#128190; Backup</button>
+      <div class="datetime-badge">&#128197; <span id="liveDate"></span> &#9201; <span id="liveTime"></span></div>
+      <button class="dark-toggle" id="darkToggle">&#127769;</button>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN PAGE -->
+<div class="page active" id="page-main">
+<div class="container">
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header"><div class="icon">&#128100;</div><h2>Patient Information</h2></div>
+      <div class="card-body">
+        <div class="form-group"><label>Load Saved Patient</label><select id="loadRecord" onchange="loadPatient()"><option value="">Select patient</option></select></div>
+        <div class="form-row">
+          <div class="form-group"><label>Patient Name *</label><input type="text" id="patientName" placeholder="Full name"/><div class="error-msg" id="err-patientName">Required</div></div>
+          <div class="form-group"><label>Visit Date *</label><input type="date" id="visitDate"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Gender *</label><select id="gender"><option value="">Select</option><option value="male">Male</option><option value="female">Female</option></select><div class="error-msg" id="err-gender">Required</div></div>
+          <div class="form-group">
+            <label>Date of Birth *</label>
+            <input type="date" id="dob" onchange="updateAgeDisplay()"/>
+            <input type="hidden" id="age"/>
+            <div id="ageDisplay" style="display:none;margin-top:6px;padding:7px 11px;background:var(--primary-xlight);border-radius:var(--radius-sm);font-size:12px;font-weight:700;color:var(--primary)"></div>
+            <div class="error-msg" id="err-dob">Date of birth required</div>
+          </div>
+        </div>
+        <div class="form-group"><label>Medical Condition</label><input type="text" id="medCondition" placeholder="Diabetes, Thyroid, PCOS, None"/></div>
+        <div class="form-group"><label>Clinical Notes</label><textarea id="notes" rows="2" placeholder="Allergies, medications, observations" style="resize:vertical"></textarea></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="icon">&#128202;</div><h2>Nutrition Calculation Inputs</h2></div>
+      <div class="card-body">
+        <div class="form-row">
+          <div class="form-group"><label>Current Weight (kg) *</label><input type="number" id="weight" placeholder="65" min="1" step="0.1"/><div class="error-msg" id="err-weight">Required</div></div>
+          <div class="form-group">
+            <label>Height *</label>
+            <div class="height-toggle">
+              <label class="ht-opt selected" id="lbl-cm"><input type="radio" name="heightUnit" value="cm" checked onchange="switchHeight('cm')"> cm</label>
+              <label class="ht-opt" id="lbl-fi"><input type="radio" name="heightUnit" value="fi" onchange="switchHeight('fi')"> Feet &amp; Inches</label>
+            </div>
+            <div class="height-cm-group active" id="hg-cm"><input type="number" id="heightCm" placeholder="e.g. 165" min="50" step="0.1"/></div>
+            <div class="height-fi-group" id="hg-fi">
+              <div class="form-row">
+                <input type="number" id="heightFt" placeholder="Feet e.g. 5" min="1" max="9" step="1"/>
+                <input type="number" id="heightIn" placeholder="Inches e.g. 6" min="0" max="11" step="1"/>
+              </div>
+            </div>
+            <div class="error-msg" id="err-height">Required</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label style="color:var(--accent)">Target Weight (kg) *</label><input type="number" id="targetWeight" placeholder="58" min="1" step="0.1"/><div class="error-msg" id="err-targetWeight">Required</div></div>
+          <div class="form-group"><label style="color:var(--accent)">Target in Days (optional)</label><input type="number" id="targetDays" placeholder="90" min="1"/></div>
+        </div>
+        <div class="form-group"><label>Activity Level *</label>
+          <select id="activity">
+            <option value="">Select level</option>
+            <option value="1.2">Sedentary - little or no exercise (1.2)</option>
+            <option value="1.375">Lightly active - 1-3 days/week (1.375)</option>
+            <option value="1.55">Moderately active - 3-5 days/week (1.55)</option>
+            <option value="1.725">Very active - 6-7 days/week (1.725)</option>
+            <option value="1.9">Extremely active - hard exercise plus physical job (1.9)</option>
+          </select>
+          <div class="error-msg" id="err-activity">Required</div>
+        </div>
+        <div class="btn-group" style="margin-top:6px">
+          <button class="btn btn-accent" onclick="savePatient()">&#128190; Save Record</button>
+          <button class="btn btn-primary" onclick="calculateDiet()">&#9889; Generate 1-Week Diet Plan</button>
+          <button class="btn btn-danger btn-sm" onclick="confirmClear()">&#128465; Clear</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="results-section">
+    <div class="section-title">Daily Nutrition Summary</div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header"><div class="icon">&#9878;</div><h2>BMI Analysis</h2></div>
+        <div class="card-body">
+          <div style="text-align:center;margin-bottom:8px">
+            <span style="font-size:34px;font-weight:900;color:var(--primary)" id="bmiVal">-</span>
+            <span style="font-size:12px;color:var(--text-muted)"> kg/m2</span><br/>
+            <span id="bmiCat" style="font-size:13px;font-weight:700;display:inline-block"></span>
+          </div>
+          <div class="bmi-bar"><div class="bmi-marker" id="bmiMarker" style="left:30%"></div></div>
+          <div class="bmi-labels"><span>Under 18.5</span><span>Normal</span><span>Over 25</span><span>Obese 30+</span></div>
+          <div class="advice-box" id="bmiAdvice" style="margin-top:10px"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="icon">&#127919;</div><h2>Weight Goal Progress</h2></div>
+        <div class="card-body" style="display:flex;flex-direction:column;align-items:center">
+          <div class="ring-wrap">
+            <svg class="ring-svg" width="100" height="100" viewBox="0 0 100 100">
+              <circle class="ring-bg" cx="50" cy="50" r="45"/>
+              <circle class="ring-fg" id="progressRing" cx="50" cy="50" r="45"/>
+              <text x="50" y="46" class="ring-label" style="transform:rotate(90deg);transform-origin:50px 50px" id="ringPct">0%</text>
+              <text x="50" y="57" class="ring-sub" style="transform:rotate(90deg);transform-origin:50px 50px">to goal</text>
+            </svg>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:6px">
+            <div class="stat-card"><div class="s-label">Current</div><div class="s-kcal" id="curW">-</div><div class="s-kcal-unit">kg</div></div>
+            <div class="stat-card green"><div class="s-label">Target</div><div class="s-kcal" id="tgtW">-</div><div class="s-kcal-unit">kg</div></div>
+            <div class="stat-card orange"><div class="s-label">Difference</div><div class="s-kcal" id="diffW">-</div><div class="s-kcal-unit">kg</div></div>
+            <div class="stat-card blue"><div class="s-label">Plan Calories</div><div class="s-kcal" id="dailyGoal">-</div><div class="s-kcal-unit">kcal/day</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div class="card-header"><div class="icon">&#128290;</div><h2>Calorie and Macro Breakdown</h2></div>
+      <div class="card-body">
+        <div class="stat-grid">
+          <div class="stat-card"><div class="s-label">BMR</div><div class="s-kcal" id="r-bmr">-</div><div class="s-kcal-unit">kcal/day</div></div>
+          <div class="stat-card green"><div class="s-label">TCR</div><div class="s-kcal" id="r-tcr">-</div><div class="s-kcal-unit">kcal/day</div></div>
+          <div class="stat-card blue"><div class="s-label">Protein Cal</div><div class="s-kcal" id="r-pc">-</div><div class="s-kcal-unit">kcal/day</div><div class="s-grams" id="r-pg-g">- g</div></div>
+          <div class="stat-card orange"><div class="s-label">Non-Protein TCR</div><div class="s-kcal" id="r-np">-</div><div class="s-kcal-unit">kcal/day</div></div>
+          <div class="stat-card"><div class="s-label">Carb Cal</div><div class="s-kcal" id="r-cc">-</div><div class="s-kcal-unit">kcal/day</div><div class="s-grams" id="r-cg-g">- g</div></div>
+          <div class="stat-card"><div class="s-label">Fat Cal</div><div class="s-kcal" id="r-fc">-</div><div class="s-kcal-unit">kcal/day</div><div class="s-grams" id="r-fg-g">- g</div></div>
+          <div class="stat-card blue"><div class="s-label">Hydration</div><div class="s-kcal" id="r-water">-</div><div class="s-kcal-unit">litres/day</div></div>
+          <div class="stat-card green"><div class="s-label">Ideal Wt</div><div class="s-kcal" id="r-ibw">-</div><div class="s-kcal-unit">kg (BMI 22)</div></div>
+        </div>
+        <div style="margin-top:13px">
+          <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:6px">Macro Distribution</div>
+          <div style="display:flex;height:15px;border-radius:99px;overflow:hidden;gap:2px">
+            <div id="bar-p" style="background:#3ab26a;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff"></div>
+            <div id="bar-c" style="background:#3a8db2;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff"></div>
+            <div id="bar-f" style="background:#f0a500;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff"></div>
+          </div>
+          <div style="display:flex;gap:13px;margin-top:5px;font-size:12px;flex-wrap:wrap">
+            <span>Protein <strong><span id="bar-p-pct">-</span>%</strong></span>
+            <span>Carbs <strong><span id="bar-c-pct">-</span>%</strong></span>
+            <span>Fat <strong><span id="bar-f-pct">-</span>%</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section-title" style="margin-top:20px">Per-Meal Macro Targets</div>
+    <div class="meal-grid">
+      <div class="meal-card m1"><div class="meal-card-head">Breakfast<span style="margin-left:auto;font-size:10px;opacity:.85">7:30-8:30</span></div><div class="meal-card-body" id="meal-breakfast"></div></div>
+      <div class="meal-card m2"><div class="meal-card-head">Lunch<span style="margin-left:auto;font-size:10px;opacity:.85">12:30-1:30</span></div><div class="meal-card-body" id="meal-lunch"></div></div>
+      <div class="meal-card m3"><div class="meal-card-head">Eve Snack<span style="margin-left:auto;font-size:10px;opacity:.85">4:00-5:00</span></div><div class="meal-card-body" id="meal-snack"></div></div>
+      <div class="meal-card m4"><div class="meal-card-head">Dinner<span style="margin-left:auto;font-size:10px;opacity:.85">7:00-8:00</span></div><div class="meal-card-body" id="meal-dinner"></div></div>
+    </div>
+    <div class="section-title" id="planHeading" style="margin-top:22px">7-Day Personalised Diet Plan</div>
+    <div style="background:var(--primary-xlight);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 13px;margin-bottom:11px;font-size:12px;display:flex;gap:9px;flex-wrap:wrap;align-items:center">
+      <span>Period: <strong id="planStartDate">-</strong> to <strong id="planEndDate">-</strong></span>
+      <span>|</span><span>Target: <strong id="planDailyKcal">-</strong> kcal/day</span>
+      <span>|</span><span>Goal: <span id="planGoalLabel">-</span></span>
+      <div style="margin-left:auto;display:flex;gap:7px;flex-wrap:wrap">
+        <button class="btn btn-sm btn-outline" onclick="resetFullPlan()">Reset All Days</button>
+      </div>
+    </div>
+    <div class="plan-workspace">
+      <div>
+        <div class="focused-indicator" id="focusedIndicator">Editing: <strong id="focusedCellName">-</strong> - Click a food to add it</div>
+        <div class="plan-chart-wrap" id="planChartWrap">
+          <div class="plan-chart-header">
+            <div><h2>7-Day Personalised Diet Plan</h2><p id="planPatientLabel"></p></div>
+            <div class="plan-chart-meta"><div id="planChartPeriod"></div><div id="planChartKcal"></div></div>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="plan-table">
+              <thead><tr>
+                <th style="background:var(--primary-xlight);color:var(--primary);border-bottom:2px solid var(--primary);width:90px">Day</th>
+                <th style="background:#fff4e8;color:#b05800;border-bottom:2px solid #f0a500">Breakfast<br><small>7:30-8:30 am</small></th>
+                <th style="background:#e8f5f3;color:#1e6b5e;border-bottom:2px solid var(--primary)">Lunch<br><small>12:30-1:30 pm</small></th>
+                <th style="background:#fffbe6;color:#7a6000;border-bottom:2px solid #d4b800">Eve Snack<br><small>4:00-5:00 pm</small></th>
+                <th style="background:#f3eeff;color:#4e2da0;border-bottom:2px solid #7f53ac">Dinner<br><small>7:00-8:00 pm</small></th>
+              </tr></thead>
+              <tbody id="editableWeekBody"></tbody>
+            </table>
+          </div>
+          <div class="plan-footer-note">For professional dietary planning use only - Dr. Hasi Bagadia Clinic</div>
+        </div>
+        <div style="margin-top:7px;font-size:11px;color:var(--text-muted)">Click any cell to edit - Use food panel to add items</div>
+      </div>
+      <div class="food-panel" id="foodSidePanel">
+        <div class="food-panel-header"><h3>Food Reference Panel</h3><p>Click any item to add to selected cell</p></div>
+        <div class="food-panel-search"><span class="sp-icon">&#128269;</span><input type="text" id="panelSearch" placeholder="Search foods..." oninput="renderPanel()"/></div>
+        <div class="food-panel-cats" id="panelCats"></div>
+        <div class="copy-hint" id="panelHint">Select a meal cell first</div>
+        <div class="food-panel-list" id="panelList"></div>
+      </div>
+    </div>
+    <div class="section-title" id="exHeading" style="margin-top:22px">7-Day Personalised Exercise Plan</div>
+    <div class="ex-grid" id="exercisePlan"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="card-header"><div class="icon">&#128161;</div><h2>Personalised Nutrition Advice</h2></div>
+      <div class="card-body" id="adviceBody"></div>
+    </div>
+    <div style="margin-top:22px;display:flex;justify-content:flex-end">
+      <button class="btn btn-accent" onclick="savePatient()">&#128190; Save Record</button>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:14px">Saved Patient Records</div>
+  <div class="card">
+    <div class="card-header"><div class="icon">&#128203;</div><h2>Patient History</h2></div>
+    <div class="card-body"><div class="record-list" id="recordList"><p style="color:var(--text-muted);font-size:13px">No saved patients yet.</p></div></div>
+  </div>
+</div>
+</div>
+
+<!-- FOOD DB PAGE -->
+<div class="page" id="page-food">
+<div class="container">
+  <div class="section-title">Indian Vegetarian Food Database</div>
+  <div class="card">
+    <div class="card-header"><div class="icon">&#127858;</div><h2>Food Reference and Nutrition Guide (NIN ICMR)</h2></div>
+    <div class="card-body">
+      <div class="search-bar"><span class="s-icon">&#128269;</span><input type="text" id="foodSearch" placeholder="Search food items..." oninput="filterFood()"/></div>
+      <div class="tab-row" id="foodTabs"></div>
+      <div class="table-wrap">
+        <table class="food-db-table"><thead><tr><th>Food Item</th><th>Portion</th><th>Calories</th><th>Protein g</th><th>Carbs g</th><th>Fat g</th><th>Category</th></tr></thead>
+        <tbody id="foodTable"></tbody></table>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- PATIENT PAGE -->
+<div class="page" id="page-patient">
+<div class="container"><div id="patientPageContent"></div></div>
+</div>
+
+<footer class="footer">For professional dietary planning use only - Dr. Hasi Bagadia Clinic - All data stored locally on this device</footer>
+<div id="toast-container"></div>
+<div class="modal-overlay" id="clearModal">
+  <div class="modal"><h3>Clear Form?</h3><p>This will clear all input fields. Saved records will remain.</p>
+  <div class="btn-group" style="justify-content:flex-end"><button class="btn btn-outline" onclick="closeModal()">Cancel</button><button class="btn btn-danger" onclick="clearForm()">Yes, Clear</button></div></div>
+</div>
+<div class="modal-overlay" id="deleteModal">
+  <div class="modal"><h3>Delete Patient?</h3><p>Are you sure you want to delete <strong id="deletePatientName"></strong>?</p>
+  <div class="btn-group" style="justify-content:flex-end"><button class="btn btn-outline" onclick="document.getElementById('deleteModal').classList.remove('show')">Cancel</button><button class="btn btn-danger" onclick="confirmDeleteRecord()">Yes, Delete</button></div></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+// ── LOGIN GATE ──
+var APP_USER = 'Hasi';
+var APP_PASS = 'Hasubha123!';
+document.body.classList.add('app-locked');
+(function(){
+  var s = localStorage.getItem('drHasiLogo');
+  var li = document.getElementById('loginLogoImg');
+  if (li) li.src = s || "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='24' fill='%23e8f5f3'/%3E%3Ctext x='24' y='31' text-anchor='middle' font-size='24'%3E%F0%9F%A9%BA%3C/text%3E%3C/svg%3E";
+})();
+window.attemptLogin = function() {
+  var u = document.getElementById('loginUser').value.trim();
+  var p = document.getElementById('loginPass').value;
+  var err = document.getElementById('loginErr');
+  if (u === APP_USER && p === APP_PASS) {
+    document.body.classList.remove('app-locked');
+    var ov = document.getElementById('loginOverlay');
+    if (ov) ov.style.display = 'none';
+  } else {
+    if (err) err.classList.add('show');
+    document.getElementById('loginPass').value = '';
+    document.getElementById('loginPass').focus();
+  }
+};
+document.addEventListener('DOMContentLoaded', function() {
+  ['loginUser','loginPass'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('keydown', function(e) { if (e.key === 'Enter') attemptLogin(); });
+  });
+  var lu = document.getElementById('loginUser');
+  if (lu) lu.focus();
+});
+
+// ── LOGO ──
+(function(){var s=localStorage.getItem('drHasiLogo'),el=document.getElementById('logoImg');if(s){el.src=s;}else{el.src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='24' fill='%23e8f5f3'/%3E%3Ctext x='24' y='31' text-anchor='middle' font-size='24'%3E%F0%9F%A9%BA%3C/text%3E%3C/svg%3E";}})();
+window.handleLogoUpload=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){document.getElementById('logoImg').src=ev.target.result;try{localStorage.setItem('drHasiLogo',ev.target.result);}catch(x){}toast('Logo updated!','success');};r.readAsDataURL(f);e.target.value='';};
+
+// ── AGE FROM DOB ──
+function calcAgeFromDob(s){if(!s)return null;var d=new Date(s),t=new Date(),y=t.getFullYear()-d.getFullYear(),m=t.getMonth()-d.getMonth();if(m<0||(m===0&&t.getDate()<d.getDate())){y--;m+=12;}if(t.getDate()<d.getDate()){m--;if(m<0)m+=12;}return{years:y,months:m};}
+window.updateAgeDisplay=function(){var s=document.getElementById('dob').value,el=document.getElementById('ageDisplay'),ai=document.getElementById('age');if(!s){if(el)el.style.display='none';if(ai)ai.value='';return;}var a=calcAgeFromDob(s);if(!a||a.years<0||a.years>120){if(el)el.style.display='none';if(ai)ai.value='';return;}if(ai)ai.value=a.years;if(el){el.style.display='block';el.innerHTML='Age: <strong>'+a.years+' yr'+(a.years!==1?'s':'')+'</strong> &amp; <strong>'+a.months+' month'+(a.months!==1?'s':'')+'</strong>';}};
+
+// ── CLOCK ──
+function updateClock(){var n=new Date();document.getElementById('liveDate').textContent=n.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});document.getElementById('liveTime').textContent=n.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});}
+updateClock();setInterval(updateClock,1000);
+var todayStr=new Date().toISOString().split('T')[0];
+document.getElementById('visitDate').value=todayStr;
+document.getElementById('visitDate').max=todayStr;
+document.getElementById('dob').max=todayStr;
+
+// ── DARK MODE ──
+var darkToggle=document.getElementById('darkToggle');
+if(localStorage.getItem('drHasiTheme')==='dark'){document.documentElement.setAttribute('data-theme','dark');darkToggle.textContent='☀';}
+darkToggle.addEventListener('click',function(){var d=document.documentElement.getAttribute('data-theme')==='dark';document.documentElement.setAttribute('data-theme',d?'light':'dark');darkToggle.textContent=d?'🌙':'☀';localStorage.setItem('drHasiTheme',d?'light':'dark');});
+
+// ── PAGES ──
+window.showPage=function(n){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});document.querySelectorAll('.nav-btn').forEach(function(b){b.classList.remove('active-nav');});document.getElementById('page-'+n).classList.add('active');var nb=document.getElementById('nav-'+n);if(nb)nb.classList.add('active-nav');window.scrollTo({top:0,behavior:'smooth'});};
+
+// ── HEIGHT ──
+window.switchHeight=function(u){document.getElementById('hg-cm').className='height-cm-group'+(u==='cm'?' active':'');document.getElementById('hg-fi').className='height-fi-group'+(u==='fi'?' active':'');document.getElementById('lbl-cm').className='ht-opt'+(u==='cm'?' selected':'');document.getElementById('lbl-fi').className='ht-opt'+(u==='fi'?' selected':'');};
+function getHeightCm(){var u=document.querySelector('input[name=heightUnit]:checked').value;if(u==='cm')return parseFloat(document.getElementById('heightCm').value)||0;var ft=parseFloat(document.getElementById('heightFt').value)||0,inc=parseFloat(document.getElementById('heightIn').value)||0;return Math.round(((ft*12)+inc)*2.54*10)/10;}
+function validateHeight(){var h=getHeightCm(),ok=h>50&&h<300;document.getElementById('err-height').classList.toggle('show',!ok);return ok;}
+
+// ── DATE HELPERS ──
+function addDays(ds,n){var d=new Date(ds);d.setDate(d.getDate()+n);return d;}
+function fmtDate(d){return d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});}
+function fmtDateShort(d){return d.toLocaleDateString('en-IN',{day:'2-digit',month:'short'});}
+var DAY_NAMES=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+
+// ── TOAST ──
+function toast(msg,type){type=type||'info';var t=document.createElement('div');t.className='toast '+type;t.innerHTML='<span>'+(type==='success'?'✓':type==='error'?'✗':'i')+'</span><span>'+msg+'</span>';document.getElementById('toast-container').appendChild(t);setTimeout(function(){t.style.opacity='0';t.style.transform='translateX(50px)';setTimeout(function(){t.remove();},300);},3400);}
+
+// ── FOOD DATA ──
+var foods=[
+  {name:'Buttermilk Chaas',portion:'650 ml',cal:100,prot:5,carb:5,fat:5,cat:'Dairy Products'},
+  {name:'Cheese',portion:'30 g',cal:100,prot:5,carb:1,fat:7.5,cat:'Dairy Products'},
+  {name:'Coffee with Milk',portion:'1 cup',cal:78,prot:1.9,carb:13.8,fat:1.7,cat:'Dairy Products'},
+  {name:'Curd Yoghurt',portion:'210 g',cal:100,prot:5,carb:5,fat:10,cat:'Dairy Products'},
+  {name:'Ghee',portion:'1 tbsp 11 g',cal:100,prot:0,carb:0,fat:11,cat:'Dairy Products'},
+  {name:'Milk Buffalo',portion:'90 ml',cal:100,prot:5,carb:5,fat:5,cat:'Dairy Products'},
+  {name:'Milk Cow',portion:'180 ml',cal:100,prot:5,carb:9,fat:7,cat:'Dairy Products'},
+  {name:'Milk Skimmed',portion:'260 ml',cal:100,prot:5,carb:9,fat:0,cat:'Dairy Products'},
+  {name:'Tea with Milk',portion:'1 cup',cal:64,prot:0.7,carb:13.5,fat:0.8,cat:'Dairy Products'},
+  {name:'Chia Seeds',portion:'2 tbsp 28 g',cal:138,prot:4.7,carb:12,fat:8.7,cat:'Protein'},
+  {name:'Edamame boiled',portion:'1 cup 155 g',cal:189,prot:17,carb:14,fat:8,cat:'Protein'},
+  {name:'Greek Yoghurt plain',portion:'100 g',cal:59,prot:10,carb:3.6,fat:0.4,cat:'Protein'},
+  {name:'Hemp Seeds',portion:'30 g',cal:166,prot:9.5,carb:2.6,fat:13,cat:'Protein'},
+  {name:'Paneer Cottage Cheese',portion:'100 g',cal:265,prot:18,carb:1.2,fat:20.8,cat:'Protein'},
+  {name:'Quinoa cooked',portion:'1 cup 185 g',cal:222,prot:8,carb:39,fat:3.5,cat:'Protein'},
+  {name:'Tofu Firm',portion:'100 g',cal:83,prot:9,carb:2,fat:4.8,cat:'Protein'},
+  {name:'Bengal Gram Chana',portion:'30 g dry',cal:100,prot:6,carb:15,fat:0.5,cat:'Pulses'},
+  {name:'Bengal Gram Dal cooked',portion:'1 cup 151 g',cal:284,prot:9,carb:25.2,fat:16.4,cat:'Pulses'},
+  {name:'Black Gram Urad Dal',portion:'2/3 cup cooked',cal:100,prot:7,carb:17,fat:0.3,cat:'Pulses'},
+  {name:'Green Gram Dal cooked',portion:'1 cup 142 g',cal:171,prot:7,carb:18.4,fat:7.7,cat:'Pulses'},
+  {name:'Green Gram Moong',portion:'3/4 cup cooked',cal:100,prot:7,carb:17,fat:0.4,cat:'Pulses'},
+  {name:'Kabuli Chana Chickpeas',portion:'1/3 cup cooked',cal:100,prot:7,carb:17,fat:0.5,cat:'Pulses'},
+  {name:'Lentils Masoor',portion:'1/2 cup cooked',cal:100,prot:7,carb:17,fat:0.3,cat:'Pulses'},
+  {name:'Rajma Kidney Beans',portion:'2/3 cup cooked',cal:100,prot:7,carb:17,fat:0.3,cat:'Pulses'},
+  {name:'Red Gram Dal cooked',portion:'1/2 cup 96 g',cal:110,prot:6.4,carb:16.4,fat:2,cat:'Pulses'},
+  {name:'Red Gram Toovar Dal',portion:'1/3 cup cooked',cal:100,prot:7,carb:17,fat:0.4,cat:'Pulses'},
+  {name:'Soya Chunks cooked',portion:'1/3 cup',cal:100,prot:12,carb:7,fat:0.3,cat:'Pulses'},
+  {name:'Sprouts Moong',portion:'1 cup 100 g',cal:105,prot:7.9,carb:18,fat:0.6,cat:'Pulses'},
+  {name:'Brown Rice cooked',portion:'1 cup',cal:216,prot:5,carb:45,fat:1.8,cat:'Carbs'},
+  {name:'Chapati whole wheat',portion:'2 nos 57 g',cal:193,prot:5,carb:30.8,fat:5.5,cat:'Carbs'},
+  {name:'Idli',portion:'2 nos 136 g',cal:130,prot:4.6,carb:27.6,fat:0.2,cat:'Carbs'},
+  {name:'Khichdi',portion:'1 plate 266 g',cal:445,prot:11.5,carb:65.4,fat:15.3,cat:'Carbs'},
+  {name:'Masala Dosa',portion:'1 no 101 g',cal:212,prot:4.6,carb:30.5,fat:8.4,cat:'Carbs'},
+  {name:'Oats Oatmeal',portion:'1 cup 25 g',cal:101,prot:3.6,carb:17.6,fat:1.8,cat:'Carbs'},
+  {name:'Poha Beaten Rice',portion:'1 cup 30 g',cal:114,prot:1.8,carb:26.3,fat:0.2,cat:'Carbs'},
+  {name:'Pulao with Peas',portion:'1 plate 252 g',cal:400,prot:8,carb:59.5,fat:14.4,cat:'Carbs'},
+  {name:'Wheat Uppuma',portion:'1 plate 128 g',cal:163,prot:3.8,carb:24.7,fat:5.4,cat:'Carbs'},
+  {name:'White Rice cooked',portion:'1 cup 186 g',cal:242,prot:4.4,carb:53.2,fat:0.4,cat:'Carbs'},
+  {name:'Whole Wheat Bread',portion:'2 slices 46 g',cal:120,prot:4,carb:23.6,fat:1,cat:'Carbs'},
+  {name:'Bajra Pearl Millet raw',portion:'3 tbsp 30 g',cal:100,prot:2,carb:23.5,fat:0.5,cat:'Millets'},
+  {name:'Bajra Roti',portion:'2 nos 100 g',cal:200,prot:6,carb:42,fat:1.5,cat:'Millets'},
+  {name:'Barnyard Millet Jhangora cooked',portion:'1 cup 195 g',cal:170,prot:6.2,carb:36,fat:1.5,cat:'Millets'},
+  {name:'Browntop Millet cooked',portion:'1 cup 195 g',cal:185,prot:5.5,carb:38,fat:1.8,cat:'Millets'},
+  {name:'Foxtail Millet Kangni cooked',portion:'1 cup 195 g',cal:214,prot:7,carb:45,fat:2,cat:'Millets'},
+  {name:'Jowar Roti',portion:'2 nos 150 g',cal:252,prot:7.5,carb:52.5,fat:1.3,cat:'Millets'},
+  {name:'Jowar Sorghum cooked',portion:'1 cup 172 g',cal:316,prot:10.6,carb:69,fat:3.5,cat:'Millets'},
+  {name:'Jowar Sorghum Flour',portion:'1/4 cup 30 g',cal:108,prot:3.5,carb:23,fat:1,cat:'Millets'},
+  {name:'Kodo Millet Kodra cooked',portion:'1 cup 195 g',cal:190,prot:6,carb:40,fat:1.5,cat:'Millets'},
+  {name:'Little Millet Kutki cooked',portion:'1 cup 195 g',cal:207,prot:7.7,carb:43,fat:1.5,cat:'Millets'},
+  {name:'Millet Khichdi',portion:'1 plate 250 g',cal:310,prot:9,carb:57,fat:6,cat:'Millets'},
+  {name:'Millet Pongal',portion:'1 plate 200 g',cal:280,prot:8,carb:48,fat:7,cat:'Millets'},
+  {name:'Millet Upma',portion:'1 plate 200 g',cal:250,prot:6,carb:45,fat:6,cat:'Millets'},
+  {name:'Pearl Millet Bajra Flour',portion:'1/4 cup 30 g',cal:110,prot:3.5,carb:23,fat:1.2,cat:'Millets'},
+  {name:'Proso Millet Chena cooked',portion:'1 cup 195 g',cal:201,prot:6.5,carb:41,fat:2,cat:'Millets'},
+  {name:'Ragi Finger Millet Flour',portion:'1/4 cup 30 g',cal:110,prot:2.2,carb:24,fat:0.6,cat:'Millets'},
+  {name:'Ragi Porridge',portion:'1 cup 240 ml',cal:160,prot:3.5,carb:34,fat:1,cat:'Millets'},
+  {name:'Ragi Roti',portion:'2 nos 80 g',cal:213,prot:5.8,carb:46,fat:1.5,cat:'Millets'},
+  {name:'Almonds raw',portion:'15 g 12 nos',cal:86,prot:3.2,carb:3,fat:7.4,cat:'Nuts and Seeds'},
+  {name:'Almonds roasted',portion:'15 g 12 nos',cal:88,prot:3.3,carb:3.1,fat:7.7,cat:'Nuts and Seeds'},
+  {name:'Almonds soaked peeled',portion:'15 g 12 nos',cal:84,prot:3.1,carb:2.9,fat:7.2,cat:'Nuts and Seeds'},
+  {name:'Apricots dried',portion:'30 g 5 nos',cal:72,prot:1,carb:18.5,fat:0.1,cat:'Nuts and Seeds'},
+  {name:'Black Raisins',portion:'30 g',cal:88,prot:0.9,carb:22,fat:0.1,cat:'Nuts and Seeds'},
+  {name:'Brazil Nuts',portion:'15 g 2 nos',cal:99,prot:2.2,carb:1.7,fat:10,cat:'Nuts and Seeds'},
+  {name:'Cashew Nuts raw',portion:'20 g 15 nos',cal:113,prot:3.5,carb:6.3,fat:9,cat:'Nuts and Seeds'},
+  {name:'Cashew Nuts roasted',portion:'20 g 15 nos',cal:117,prot:3.7,carb:6.3,fat:9.6,cat:'Nuts and Seeds'},
+  {name:'Chia Seeds',portion:'2 tbsp 20 g',cal:98,prot:3.3,carb:8.5,fat:6.2,cat:'Nuts and Seeds'},
+  {name:'Dates Medjool dried',portion:'1 no 24 g',cal:66,prot:0.4,carb:18,fat:0,cat:'Nuts and Seeds'},
+  {name:'Figs Anjeer dried',portion:'30 g 2 nos',cal:74,prot:1,carb:19,fat:0.3,cat:'Nuts and Seeds'},
+  {name:'Flaxseeds ground',portion:'1 tbsp 10 g',cal:55,prot:1.9,carb:3,fat:4.3,cat:'Nuts and Seeds'},
+  {name:'Flaxseeds whole',portion:'1 tbsp 10 g',cal:55,prot:1.8,carb:3,fat:4.3,cat:'Nuts and Seeds'},
+  {name:'Golden Raisins Sultana',portion:'30 g',cal:91,prot:0.9,carb:22.8,fat:0.1,cat:'Nuts and Seeds'},
+  {name:'Groundnut Peanut Butter',portion:'1 tbsp 16 g',cal:94,prot:4,carb:3.1,fat:8,cat:'Nuts and Seeds'},
+  {name:'Groundnuts roasted',portion:'20 g',cal:116,prot:5.3,carb:4.3,fat:9.3,cat:'Nuts and Seeds'},
+  {name:'Hazelnuts',portion:'15 g',cal:94,prot:2.3,carb:2.5,fat:9.1,cat:'Nuts and Seeds'},
+  {name:'Hemp Seeds',portion:'2 tbsp 20 g',cal:111,prot:6.3,carb:1.7,fat:8.6,cat:'Nuts and Seeds'},
+  {name:'Macadamia Nuts',portion:'15 g',cal:107,prot:1.1,carb:2,fat:11.3,cat:'Nuts and Seeds'},
+  {name:'Melon Seeds Magaz',portion:'2 tbsp 16 g',cal:90,prot:3.6,carb:3,fat:7.5,cat:'Nuts and Seeds'},
+  {name:'Mixed Dry Fruits',portion:'30 g',cal:140,prot:3,carb:18,fat:7,cat:'Nuts and Seeds'},
+  {name:'Pecans',portion:'15 g',cal:104,prot:1.4,carb:2.1,fat:10.8,cat:'Nuts and Seeds'},
+  {name:'Pine Nuts',portion:'15 g',cal:100,prot:2.1,carb:2,fat:9.9,cat:'Nuts and Seeds'},
+  {name:'Pistachio Nuts roasted salted',portion:'20 g 40 nos',cal:117,prot:4.3,carb:5.4,fat:9.5,cat:'Nuts and Seeds'},
+  {name:'Pistachio Nuts unsalted',portion:'20 g 40 nos',cal:113,prot:4.1,carb:5.6,fat:9,cat:'Nuts and Seeds'},
+  {name:'Poppy Seeds Khus Khus',portion:'1 tbsp 9 g',cal:46,prot:1.6,carb:2.5,fat:3.7,cat:'Nuts and Seeds'},
+  {name:'Prunes dried',portion:'30 g 3 nos',cal:72,prot:0.7,carb:19,fat:0.1,cat:'Nuts and Seeds'},
+  {name:'Pumpkin Seeds Pepitas',portion:'2 tbsp 16 g',cal:86,prot:4.5,carb:2.5,fat:7,cat:'Nuts and Seeds'},
+  {name:'Raisins Kishmish',portion:'30 g',cal:90,prot:0.9,carb:22.5,fat:0.1,cat:'Nuts and Seeds'},
+  {name:'Sesame Seeds Til',portion:'1 tbsp 9 g',cal:52,prot:1.6,carb:2.1,fat:4.5,cat:'Nuts and Seeds'},
+  {name:'Sesame Til Laddu',portion:'1 no 25 g',cal:118,prot:2.5,carb:12,fat:7,cat:'Nuts and Seeds'},
+  {name:'Sunflower Seeds',portion:'2 tbsp 16 g',cal:92,prot:3,carb:3.8,fat:8,cat:'Nuts and Seeds'},
+  {name:'Trail Mix Nuts and Seeds',portion:'30 g',cal:155,prot:4.5,carb:10,fat:11,cat:'Nuts and Seeds'},
+  {name:'Walnuts',portion:'15 g 7 halves',cal:98,prot:2.3,carb:2.1,fat:9.8,cat:'Nuts and Seeds'},
+  {name:'Bottle Gourd Lauki',portion:'2 cups chopped',cal:18,prot:0.7,carb:3.4,fat:0.1,cat:'Vegetables'},
+  {name:'Broccoli',portion:'1 cup',cal:31,prot:2.6,carb:6,fat:0.3,cat:'Vegetables'},
+  {name:'Cabbage chopped',portion:'1 cup',cal:22,prot:1.1,carb:5.2,fat:0.1,cat:'Vegetables'},
+  {name:'Capsicum chopped',portion:'1 cup',cal:25,prot:0.9,carb:5.5,fat:0.2,cat:'Vegetables'},
+  {name:'Cauliflower',portion:'1 cup',cal:25,prot:1.9,carb:5,fat:0.3,cat:'Vegetables'},
+  {name:'Cucumber chopped',portion:'1 cup',cal:16,prot:0.7,carb:3.6,fat:0.1,cat:'Vegetables'},
+  {name:'Green Peas',portion:'1/4 cup',cal:25,prot:1.5,carb:4.5,fat:0.2,cat:'Vegetables'},
+  {name:'Methi Fenugreek Leaves',portion:'2 cups',cal:13,prot:1,carb:2,fat:0.2,cat:'Vegetables'},
+  {name:'Mushrooms chopped',portion:'1 cup',cal:20,prot:2.5,carb:3,fat:0.2,cat:'Vegetables'},
+  {name:'Okra Bhindi',portion:'1 cup',cal:35,prot:2,carb:7,fat:0.2,cat:'Vegetables'},
+  {name:'Spinach Palak',portion:'1 cup',cal:7,prot:0.9,carb:1.1,fat:0.1,cat:'Vegetables'},
+  {name:'Tomato ripe',portion:'1 medium 150 g',cal:30,prot:1.5,carb:6,fat:0.4,cat:'Vegetables'},
+  {name:'Carrot chopped',portion:'1/3 cup',cal:25,prot:0.6,carb:5.8,fat:0.1,cat:'Root Veg'},
+  {name:'Potato chopped',portion:'45 g',cal:35,prot:0.8,carb:8,fat:0.1,cat:'Root Veg'},
+  {name:'Sweet Potato chopped',portion:'2 tbsp 30 g',cal:35,prot:0.6,carb:8,fat:0.1,cat:'Root Veg'},
+  {name:'Apple chopped',portion:'1 small 75 g',cal:42,prot:0.2,carb:9.9,fat:0.3,cat:'Fruits'},
+  {name:'Banana chopped',portion:'1/4 medium 30 g',cal:40,prot:0.4,carb:10,fat:0.1,cat:'Fruits'},
+  {name:'Guava',portion:'1 medium 100 g',cal:66,prot:1.5,carb:14.5,fat:0.2,cat:'Fruits'},
+  {name:'Orange segmented',portion:'1 small 90 g',cal:54,prot:1,carb:12.1,fat:0.2,cat:'Fruits'},
+  {name:'Papaya chopped',portion:'1 cup 120 g',cal:62,prot:0.7,carb:15.7,fat:0.4,cat:'Fruits'},
+  {name:'Pomegranate',portion:'1/2 cup 75 g',cal:40,prot:0.9,carb:10,fat:0.3,cat:'Fruits'},
+  {name:'Watermelon chopped',portion:'1.5 cup 115 g',cal:40,prot:0.8,carb:9,fat:0.2,cat:'Fruits'},
+  {name:'Dhokla steamed',portion:'2 pieces 80 g',cal:160,prot:6,carb:24,fat:4,cat:'Snacks'},
+  {name:'Makhana Fox Nuts',portion:'1 cup 32 g',cal:106,prot:3.9,carb:20,fat:0.4,cat:'Snacks'},
+  {name:'Mixed Nuts Trail Mix',portion:'30 g',cal:165,prot:4.5,carb:9,fat:13,cat:'Snacks'},
+  {name:'Roasted Chana',portion:'30 g',cal:120,prot:7.5,carb:19,fat:2,cat:'Snacks'},
+  {name:'Aloo Curry',portion:'100 g',cal:105,prot:1.2,carb:14.4,fat:5,cat:'Curries'},
+  {name:'Baigan Ka Bhartha',portion:'100 g',cal:70,prot:5.7,carb:4.7,fat:4.7,cat:'Curries'},
+  {name:'Chole Chickpeas',portion:'100 g',cal:74,prot:3.3,carb:15,fat:4.1,cat:'Curries'},
+  {name:'Mixed Vegetable Curry',portion:'1/2 plate 127 g',cal:134,prot:4.3,carb:15.6,fat:6,cat:'Curries'},
+  {name:'Mutter Paneer',portion:'100 g',cal:147,prot:10.7,carb:8.5,fat:8.1,cat:'Curries'},
+  {name:'Palak Paneer',portion:'100 g',cal:130,prot:7.5,carb:5,fat:9,cat:'Curries'},
+  {name:'Rajmah Kidney Beans Curry',portion:'100 g',cal:102,prot:10.7,carb:32,fat:4.7,cat:'Curries'},
+  {name:'Shahi Paneer',portion:'100 g',cal:263,prot:12.8,carb:8.7,fat:18,cat:'Curries'},
+  {name:'Tomato Rasam',portion:'1.5 cup 185 g',cal:35,prot:1.5,carb:5.8,fat:0.6,cat:'Curries'},
+  {name:'Amla Juice',portion:'1 glass 240 ml',cal:60,prot:0.5,carb:15,fat:0.1,cat:'Fruit Juice'},
+  {name:'Apple Juice fresh',portion:'1 glass 240 ml',cal:114,prot:0.2,carb:28,fat:0.3,cat:'Fruit Juice'},
+  {name:'Beetroot Carrot Juice',portion:'1 glass 240 ml',cal:95,prot:2,carb:22,fat:0.3,cat:'Fruit Juice'},
+  {name:'Coconut Water fresh',portion:'1 glass 240 ml',cal:46,prot:1.7,carb:9,fat:0.5,cat:'Fruit Juice'},
+  {name:'Guava Juice fresh',portion:'1 glass 240 ml',cal:96,prot:1.2,carb:23,fat:0.5,cat:'Fruit Juice'},
+  {name:'Lemon Nimbu Pani',portion:'1 glass 240 ml',cal:30,prot:0.4,carb:7,fat:0.1,cat:'Fruit Juice'},
+  {name:'Mango Juice fresh',portion:'1 glass 240 ml',cal:128,prot:1,carb:31,fat:0.4,cat:'Fruit Juice'},
+  {name:'Mixed Fruit Juice fresh',portion:'1 glass 240 ml',cal:110,prot:1,carb:26,fat:0.3,cat:'Fruit Juice'},
+  {name:'Orange Juice fresh',portion:'1 glass 240 ml',cal:112,prot:1.7,carb:26,fat:0.5,cat:'Fruit Juice'},
+  {name:'Papaya Juice fresh',portion:'1 glass 240 ml',cal:89,prot:0.9,carb:22,fat:0.4,cat:'Fruit Juice'},
+  {name:'Pineapple Juice fresh',portion:'1 glass 240 ml',cal:132,prot:0.9,carb:32,fat:0.3,cat:'Fruit Juice'},
+  {name:'Pomegranate Juice fresh',portion:'1 glass 240 ml',cal:134,prot:0.4,carb:33,fat:0.7,cat:'Fruit Juice'},
+  {name:'Strawberry Juice fresh',portion:'1 glass 240 ml',cal:77,prot:1.1,carb:18,fat:0.4,cat:'Fruit Juice'},
+  {name:'Sugarcane Juice fresh',portion:'1 glass 240 ml',cal:183,prot:0.4,carb:45,fat:0.3,cat:'Fruit Juice'},
+  {name:'Sweet Lime Mosambi Juice',portion:'1 glass 240 ml',cal:88,prot:0.8,carb:21,fat:0.1,cat:'Fruit Juice'},
+  {name:'Watermelon Juice fresh',portion:'1 glass 240 ml',cal:71,prot:1.4,carb:18,fat:0.4,cat:'Fruit Juice'},
+  {name:'Brown Sugar',portion:'1 tsp 4 g',cal:15,prot:0,carb:4,fat:0,cat:'Sweeteners'},
+  {name:'Coconut Sugar',portion:'1 tsp 4 g',cal:15,prot:0,carb:4,fat:0,cat:'Sweeteners'},
+  {name:'Date Sugar',portion:'1 tsp 4 g',cal:11,prot:0.1,carb:3,fat:0,cat:'Sweeteners'},
+  {name:'Honey',portion:'1 tbsp 21 g',cal:67,prot:0.1,carb:16.7,fat:0,cat:'Sweeteners'},
+  {name:'Jaggery Gur',portion:'1 oz 28 g',cal:108,prot:0.1,carb:27,fat:0,cat:'Sweeteners'},
+  {name:'Monk Fruit Sugar',portion:'1 tsp 2 g',cal:0,prot:0,carb:0,fat:0,cat:'Sweeteners'},
+  {name:'Stevia Sugar Free',portion:'1 tsp 2 g',cal:0,prot:0,carb:0,fat:0,cat:'Sweeteners'},
+  {name:'White Sugar',portion:'1 tsp 4 g',cal:16,prot:0,carb:4.2,fat:0,cat:'Sweeteners'}
+];
+
+foods.sort(function(a,b){if(a.cat<b.cat)return -1;if(a.cat>b.cat)return 1;var na=a.name.toLowerCase(),nb=b.name.toLowerCase();return na<nb?-1:na>nb?1:0;});
+
+var CAT_ORDER=['Dairy Products','Protein','Pulses','Carbs','Millets','Nuts and Seeds','Vegetables','Root Veg','Fruits','Snacks','Curries','Fruit Juice','Sweeteners'];
+var CAT_EMOJI={'Dairy Products':'🥛','Protein':'🥚','Pulses':'🫘','Carbs':'🌾','Millets':'🌿','Nuts and Seeds':'🥜','Vegetables':'🥦','Root Veg':'🥕','Fruits':'🍎','Snacks':'🧆','Curries':'🫕','Fruit Juice':'🥤','Sweeteners':'🍯'};
+var CAT_BADGE={'Dairy Products':'background:#e8f7ee;color:#2e7d6f','Protein':'background:#e8f7ee;color:#3ab26a','Pulses':'background:#e8f0ff;color:#3a5db2','Carbs':'background:#e6f3f8;color:#3a8db2','Millets':'background:#f5ede0;color:#8b5e3c','Nuts and Seeds':'background:#fff8e6;color:#c88a00','Vegetables':'background:#f3e8ff;color:#7f53ac','Root Veg':'background:#ffe8d6;color:#c05e00','Fruits':'background:#fdeaea;color:#e05a5a','Snacks':'background:#f8f3e0;color:#967400','Curries':'background:#fff0e0;color:#a04000','Fruit Juice':'background:#fde8f0;color:#c0004a','Sweeteners':'background:#fff3cd;color:#856404'};
+function badgeHtml(cat){var s=CAT_BADGE[cat]||'background:#eee;color:#333';return '<span style="'+s+';font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px">'+cat+'</span>';}
+
+// ── FOOD DB PAGE ──
+var activeTab='All';
+function initFoodTabs(){var tr=document.getElementById('foodTabs');['All'].concat(CAT_ORDER).forEach(function(c){var b=document.createElement('button');b.className='tab-btn'+(c==='All'?' active':'');b.textContent=c==='All'?'All':((CAT_EMOJI[c]||'')+' '+c);b.onclick=function(){activeTab=c;tr.querySelectorAll('.tab-btn').forEach(function(x){x.classList.remove('active');});b.classList.add('active');filterFood();};tr.appendChild(b);});}
+window.filterFood=function(){var q=(document.getElementById('foodSearch').value||'').toLowerCase();var rows=foods.filter(function(f){return(activeTab==='All'||f.cat===activeTab)&&(f.name.toLowerCase().indexOf(q)>=0||f.cat.toLowerCase().indexOf(q)>=0);});document.getElementById('foodTable').innerHTML=rows.map(function(f){return '<tr><td><strong>'+f.name+'</strong></td><td style="color:var(--text-muted)">'+f.portion+'</td><td><strong>'+f.cal+'</strong></td><td>'+f.prot+'</td><td>'+f.carb+'</td><td>'+f.fat+'</td><td>'+badgeHtml(f.cat)+'</td></tr>';}).join('')||'<tr><td colspan="7" style="text-align:center;padding:20px;color:var(--text-muted)">No results.</td></tr>';};
+initFoodTabs();filterFood();
+
+// ── MAIN FOOD PANEL ──
+var panelActiveCat='All',focusedTextarea=null;
+function initPanel(){var pc=document.getElementById('panelCats');['All'].concat(CAT_ORDER).forEach(function(c){var b=document.createElement('button');b.className='fp-cat'+(c==='All'?' active':'');b.textContent=c==='All'?'All':((CAT_EMOJI[c]||'')+' '+c);b.onclick=function(){panelActiveCat=c;pc.querySelectorAll('.fp-cat').forEach(function(x){x.classList.remove('active');});b.classList.add('active');renderPanel();};pc.appendChild(b);});renderPanel();}
+window.renderPanel=function(){var q=(document.getElementById('panelSearch').value||'').toLowerCase();var rows=foods.filter(function(f){return(panelActiveCat==='All'||f.cat===panelActiveCat)&&(f.name.toLowerCase().indexOf(q)>=0||f.cat.toLowerCase().indexOf(q)>=0);});var list=document.getElementById('panelList');if(!rows.length){list.innerHTML='<div class="copy-hint">No items found.</div>';return;}list.innerHTML=rows.map(function(f){var fi=foods.indexOf(f);return '<div class="food-item-row"><div style="flex:1;min-width:0"><div class="fi-name">'+f.name+'</div><div class="fi-portion">'+f.portion+'</div></div><div class="fi-cal">'+f.cal+' kcal</div><button class="fi-add-btn" onclick="appendFoodToCell('+fi+')">+ Add</button></div>';}).join('');};
+window.appendFoodToCell=function(fi){if(!focusedTextarea){toast('Select a meal cell first!','error');return;}var f=foods[fi],entry=f.name+' ('+f.portion+')';focusedTextarea.value=(focusedTextarea.value?focusedTextarea.value+'\n':'')+entry;focusedTextarea.focus();savePlanEdits();toast('Added: '+f.name,'success');};
+window.setFocusedCell=function(ta,label){focusedTextarea=ta;document.getElementById('focusedCellName').textContent=label;document.getElementById('focusedIndicator').classList.add('show');document.getElementById('panelHint').style.display='none';};
+function clearFocusedCell(){setTimeout(function(){var ae=document.activeElement;if(!ae||!ae.classList.contains('fi-add-btn')){document.getElementById('panelHint').style.display='block';document.getElementById('focusedIndicator').classList.remove('show');}},250);}
+initPanel();
+
+// ── PATIENT FOOD PANEL ──
+var patPanelActiveCat='All',patFocusedTA=null;
+window.renderPatientPanel=function(){var q=(document.getElementById('patPanelSearch')?document.getElementById('patPanelSearch').value||'':'').toLowerCase();var rows=foods.filter(function(f){return(patPanelActiveCat==='All'||f.cat===patPanelActiveCat)&&(f.name.toLowerCase().indexOf(q)>=0||f.cat.toLowerCase().indexOf(q)>=0);});var list=document.getElementById('patPanelList');if(!list)return;if(!rows.length){list.innerHTML='<div class="copy-hint">No items found.</div>';return;}list.innerHTML=rows.map(function(f){var fi=foods.indexOf(f);return '<div class="food-item-row"><div style="flex:1;min-width:0"><div class="fi-name">'+f.name+'</div><div class="fi-portion">'+f.portion+'</div></div><div class="fi-cal">'+f.cal+' kcal</div><button class="fi-add-btn" onclick="appendFoodToPatCell('+fi+')">+ Add</button></div>';}).join('');};
+window.appendFoodToPatCell=function(fi){if(!patFocusedTA){toast('Select a meal cell first!','error');return;}var f=foods[fi],entry=f.name+' ('+f.portion+')';patFocusedTA.value=(patFocusedTA.value?patFocusedTA.value+'\n':'')+entry;patFocusedTA.focus();savePatPlanEdits();toast('Added: '+f.name,'success');};
+window.setPatFocusedCell=function(ta,label){patFocusedTA=ta;var lbl=document.getElementById('patFocusedCellName'),ind=document.getElementById('patFocusedIndicator'),hint=document.getElementById('patPanelHint');if(lbl)lbl.textContent=label;if(ind)ind.classList.add('show');if(hint)hint.style.display='none';};
+function clearPatFocusedCell(){setTimeout(function(){var ae=document.activeElement;if(!ae||!ae.classList.contains('fi-add-btn')){var hint=document.getElementById('patPanelHint'),ind=document.getElementById('patFocusedIndicator');if(hint)hint.style.display='block';if(ind)ind.classList.remove('show');}},250);}
+function initPatientPanel(){var pc=document.getElementById('patPanelCats');if(!pc)return;pc.innerHTML='';patPanelActiveCat='All';['All'].concat(CAT_ORDER).forEach(function(c){var b=document.createElement('button');b.className='fp-cat'+(c==='All'?' active':'');b.textContent=c==='All'?'All':((CAT_EMOJI[c]||'')+' '+c);b.onclick=function(){patPanelActiveCat=c;pc.querySelectorAll('.fp-cat').forEach(function(x){x.classList.remove('active');});b.classList.add('active');renderPatientPanel();};pc.appendChild(b);});renderPatientPanel();}
+
+// ── ON LOAD ──
+window.addEventListener('load',function(){try{var d=JSON.parse(localStorage.getItem('drHasiDraft')||'{}');if(d.gender){['gender','targetWeight','targetDays','activity'].forEach(function(k){if(d[k]!==undefined){var el=document.getElementById(k);if(el)el.value=d[k];}});}if(d.dob){document.getElementById('dob').value=d.dob;window.updateAgeDisplay();}if(d.weight)document.getElementById('weight').value=d.weight;if(d.height)document.getElementById('heightCm').value=d.height;}catch(e){}renderRecords();populateDropdown();});
+
+// ── VALIDATION ──
+function validate(id,check){var el=document.getElementById(id);if(!el)return true;var em=document.getElementById('err-'+id),ok=check(el.value);el.classList.toggle('error',!ok);if(em)em.classList.toggle('show',!ok);return ok;}
+function validateAll(){var ok=true;if(!validate('patientName',function(v){return v.trim().length>0;}))ok=false;if(!validate('gender',function(v){return v!=='';}))ok=false;if(!validate('dob',function(v){if(!v)return false;var a=calcAgeFromDob(v);return!!(a&&a.years>=0&&a.years<=120);}))ok=false;if(!validateHeight())ok=false;if(!validate('targetWeight',function(v){return v&&+v>0;}))ok=false;if(!validate('activity',function(v){return v!=='';}))ok=false;return ok;}
+
+// ── MEAL PLANS ──
+var MEAL_PLANS={
+  lose:[
+    {B:'Oats Oatmeal (1 cup)\nSkimmed Milk (260 ml)\nSoaked Almonds (10 g)',L:'Jowar Roti (2 nos)\nMoong Dal cooked\nMixed Vegetable Curry\nCurd Yoghurt',S:'Buttermilk Chaas\nRoasted Chana (30 g)',D:'Chapati whole wheat (2 nos)\nBottle Gourd Lauki sabji\nRed Gram Dal cooked\nSalad'},
+    {B:'Poha Beaten Rice (1 cup)\nVegetables\nGreen tea',L:'Chapati whole wheat (2 nos)\nLentils Masoor\nOkra Bhindi\nSalad',S:'Apple chopped\nMakhana Fox Nuts',D:'Khichdi (1 plate)\nButtermilk Chaas'},
+    {B:'Idli (2 nos)\nSambhar half cup\nGreen chutney',L:'Brown Rice cooked\nRajma Kidney Beans\nMixed Vegetable Curry\nCurd Yoghurt',S:'Sprouts Moong\nLemon water',D:'Chapati whole wheat (2 nos)\nPalak Paneer (100 g)\nTomato Rasam'},
+    {B:'Besan chilla 2 nos\nGreen chutney',L:'Ragi flour roti\nRed Gram Dal\nMethi Fenugreek Leaves sabji\nSalad',S:'Guava (1 medium)\nGreen tea',D:'Chapati whole wheat (2 nos)\nSoya Chunks cooked\nBottle Gourd Lauki soup'},
+    {B:'Oats overnight\nSkimmed Milk\nChia Seeds\nPomegranate',L:'Brown Rice cooked\nChole Chickpeas\nCucumber raita',S:'Roasted Chana\nOrange segmented',D:'Green Gram Dal cooked\nBroccoli steamed\nButtermilk Chaas'},
+    {B:'Wheat Uppuma\nVegetables\nGreen tea',L:'Chapati whole wheat (2 nos)\nGreen Gram Moong\nCabbage sabji\nCurd Yoghurt',S:'Guava\nWalnuts (15 g)',D:'Jowar Roti (2 nos)\nOkra Bhindi sabji\nTomato Rasam'},
+    {B:'Broken Wheat Dalia porridge\nSkimmed Milk',L:'Chapati whole wheat (2 nos)\nRajmah Kidney Beans Curry\nBaigan Ka Bhartha\nSalad',S:'Makhana Fox Nuts\nHerbal tea',D:'Chapati whole wheat\nRed Gram Dal cooked\nBottle Gourd Lauki sabji'}
+  ],
+  gain:[
+    {B:'Oats Oatmeal\nMilk Cow (180 ml)\nBanana chopped\nAlmonds (15 g)\nGhee (1 tbsp)',L:'Chapati whole wheat (3 nos)\nShahi Paneer (100 g)\nBengal Gram Dal cooked\nCurd Yoghurt\nBrown Rice',S:'Milk Cow (180 ml)\nSuji Laddu',D:'Chapati whole wheat (3 nos)\nMutter Paneer\nRajmah Kidney Beans Curry\nKhichdi'},
+    {B:'Poha Beaten Rice\nGroundnuts roasted\nMilk Cow (180 ml)',L:'Plain Paratha\nCurd Yoghurt\nGreen Gram Dal cooked\nMixed Vegetable Curry',S:'Banana milkshake\nCashew Nuts roasted',D:'Chapati whole wheat (2 nos)\nPalak Paneer\nBrown Rice\nBengal Gram Dal cooked'},
+    {B:'Idli (2 nos)\nSambhar\nCoconut chutney\nMilk Cow',L:'Pulao with Peas\nCurd raita\nBengal Gram Dal cooked',S:'Mango Juice fresh\nWalnuts',D:'Chapati whole wheat (3 nos)\nRajmah Kidney Beans Curry\nMixed Vegetable Curry'},
+    {B:'Besan chilla 3 nos with Paneer\nMilk Cow\nBanana chopped',L:'Plain Paratha\nCurd Yoghurt\nBengal Gram Dal cooked\nBrown Rice',S:'Suji Halwa\nMilk Cow',D:'Chapati whole wheat (3 nos)\nSoya Chunks cooked\nBaigan Ka Bhartha\nGhee'},
+    {B:'Masala Dosa\nSambhar\nCoconut chutney\nMilk Cow',L:'Khichdi\nGhee\nCurd Yoghurt',S:'Almonds\nMilk Cow',D:'Chapati whole wheat (3 nos)\nShahi Paneer\nRajmah Kidney Beans Curry'},
+    {B:'Wheat Uppuma\nMilk Cow\nBanana chopped\nAlmonds',L:'Chapati whole wheat (3 nos)\nBengal Gram Dal cooked\nMixed Vegetable Curry\nCurd Yoghurt',S:'Banana milkshake\nGroundnuts roasted',D:'Plain Paratha\nPaneer Cottage Cheese\nBengal Gram Dal cooked'},
+    {B:'Whole Wheat Bread\nGroundnut butter\nBanana chopped\nMilk Cow',L:'Curd Bhath\nSambhar\nRajmah Kidney Beans Curry',S:'Milk Cow',D:'Chapati whole wheat (3 nos)\nMutter Paneer\nBengal Gram Dal cooked\nGhee'}
+  ],
+  maintain:[
+    {B:'Oats Oatmeal\nMilk Cow\nAlmonds\nApple chopped',L:'Chapati whole wheat (2 nos)\nRed Gram Dal cooked\nMixed Vegetable Curry\nCurd Yoghurt',S:'Buttermilk Chaas\nMakhana Fox Nuts',D:'Chapati whole wheat (2 nos)\nPaneer Cottage Cheese sabji\nRed Gram Dal cooked'},
+    {B:'Poha Beaten Rice\nVegetables\nGreen tea',L:'Brown Rice cooked\nBengal Gram Dal cooked\nMixed Vegetable Curry\nCurd raita',S:'Guava\nRoasted Chana',D:'Chapati whole wheat (2 nos)\nOkra Bhindi sabji\nRed Gram Dal cooked'},
+    {B:'Idli (2 nos)\nBrinjal Sambhar\nMilk Cow',L:'Chapati whole wheat (2 nos)\nRajma Kidney Beans\nMixed Vegetable Curry\nCurd Yoghurt',S:'Sprouts Moong\nLemon water',D:'Khichdi\nCurd Yoghurt'},
+    {B:'Besan chilla 2 nos\nMint chutney\nMilk Cow',L:'Ragi flour roti\nRed Gram Dal\nMethi sabji',S:'Papaya chopped\nGreen tea',D:'Chapati whole wheat (2 nos)\nMixed Vegetable Curry\nGreen Gram Moong'},
+    {B:'Broken Wheat Dalia porridge\nAlmonds\nApple chopped',L:'Pulao with Peas\nCurd raita',S:'Makhana Fox Nuts\nHerbal tea',D:'Chapati whole wheat (2 nos)\nChole Chickpeas\nButtermilk Chaas'},
+    {B:'Masala Dosa\nBrinjal Sambhar\nMilk Cow',L:'Chapati whole wheat (2 nos)\nGreen Gram Dal cooked\nMixed Vegetable Curry\nCurd Yoghurt',S:'Guava\nWalnuts',D:'Jowar Roti (2 nos)\nMixed Vegetable Curry\nRed Gram Dal cooked'},
+    {B:'Wheat Uppuma\nMilk Cow\nOrange segmented',L:'Chapati whole wheat (2 nos)\nRed Gram Dal cooked\nBaigan Ka Bhartha\nCurd Yoghurt',S:'Roasted Chana\nGuava',D:'Chapati whole wheat (2 nos)\nPaneer Cottage Cheese\nRed Gram Dal cooked'}
+  ]
+};
+
+function applyConditionPatch(meals,cond){if(!cond)return meals;var c=cond.toLowerCase();return meals.map(function(day){var m={B:day.B,L:day.L,S:day.S,D:day.D};if(c.indexOf('diabetes')>=0){m.B=m.B.replace(/Banana chopped[^\n]*/g,'Papaya chopped');m.S=m.S.replace(/Banana[^\n]*/g,'Guava');}if(c.indexOf('pcos')>=0)m.B=m.B.replace(/Banana chopped[^\n]*/g,'Papaya chopped');if(c.indexOf('thyroid')>=0){m.L=m.L.replace(/Cabbage[^\n]*/g,'Cooked Cabbage').replace(/Cauliflower[^\n]*/g,'Cooked Cauliflower');}return m;});}
+
+var EXERCISE_PLANS={
+  lose:[
+    {icon:'🚶',name:'Brisk Walking',tags:['walk','cardio'],cal:'150-200 kcal',detail:'Duration: 30-45 min at 5-6 km/h\nRoute: Outdoor park or treadmill\nWarm-up: 5 min slow walk\nCool-down: 5 min calf and hamstring stretch\nTips: Maintain upright posture, swing arms naturally, breathe steadily. Best done morning on empty stomach or 1 hr after meal.'},
+    {icon:'🏊',name:'Swimming or Cycling',tags:['cardio'],cal:'200-300 kcal',detail:'Option A - Swimming: 30 min laps (freestyle or breaststroke), rest 20 sec between laps\nOption B - Cycling: 45 min at moderate resistance\nBenefits: Full-body, low-impact, excellent for joint health\nTips: Hydrate well before and after.'},
+    {icon:'🏋',name:'Bodyweight Strength',tags:['strength'],cal:'180-220 kcal',detail:'3 rounds with 60 sec rest between rounds:\n- Squats: 15 reps\n- Push-Ups: 10 reps\n- Lunges: 20 reps alternating\n- Plank: Hold 30-45 sec\nIncreases metabolism and preserves lean muscle during weight loss.'},
+    {icon:'🧘',name:'Yoga and Stretching',tags:['yoga'],cal:'120-160 kcal',detail:'45-minute session:\n- Surya Namaskar: 10 rounds\n- Warrior II: 45 sec each side\n- Triangle Pose: 30 sec each side\n- Seated Forward Bend: 1 min\n- Savasana: 5 min\nBenefits: Improves flexibility, reduces cortisol, aids digestion.'},
+    {icon:'⚡',name:'HIIT Session',tags:['hiit','cardio'],cal:'250-300 kcal',detail:'20 minutes total - 40 sec work / 20 sec rest:\nRound 1: Jumping Jacks, High Knees, Burpees, Mountain Climbers\nRound 2: Jump Squats, Push-Ups, Lateral Shuffles, Plank Jacks\nRound 3: Skaters, Tricep Dips, Glute Bridges, Sprint on spot\nTips: Keep intensity at 80-90% max effort.'},
+    {icon:'🚶',name:'Walk plus Core',tags:['walk','strength'],cal:'170-210 kcal',detail:'Part 1 - Brisk Walk: 30 min\nPart 2 - Core Circuit (15 min):\n- Crunches: 20 reps\n- Leg Raises: 15 reps\n- Bicycle Crunches: 20 reps\n- Side Plank: 30 sec each side\n- Superman Hold: 10 reps'},
+    {icon:'😴',name:'Active Rest Day',tags:['rest'],cal:'50-80 kcal',detail:'Gentle activity only:\n- 20 min slow leisure walk\n- 10 min full-body static stretching\n- Optional: light foam rolling\nTips: Sleep 7-8 hours. Active rest reduces muscle soreness.'}
+  ],
+  gain:[
+    {icon:'🏋',name:'Upper Body Strength',tags:['strength'],cal:'200-250 kcal',detail:'3 sets x 10 reps with 90 sec rest:\n- Push-Ups: 3x10\n- Dumbbell Rows: 3x10 each arm\n- Shoulder Press: 3x10\n- Bicep Curls: 3x12\n- Tricep Dips: 3x10\nConsume protein-rich meal within 45 min post-workout.'},
+    {icon:'🦵',name:'Lower Body Strength',tags:['strength'],cal:'200-250 kcal',detail:'4 sets x 10 reps with 90 sec rest:\n- Squats: 4x10\n- Forward Lunges: 3x10 each leg\n- Sumo Squats: 3x12\n- Calf Raises: 4x15\n- Glute Bridges: 3x15'},
+    {icon:'🧘',name:'Yoga and Mobility',tags:['yoga'],cal:'100-140 kcal',detail:'45-minute recovery session:\n- Surya Namaskar: 8 slow rounds\n- Hip Flexor Stretch: 60 sec each side\n- Pigeon Pose: 60 sec each side\n- Cat-Cow: 10 cycles\n- Child Pose: 2 min'},
+    {icon:'🏋',name:'Full Body Compound',tags:['strength'],cal:'220-280 kcal',detail:'4 sets x 8 reps - 2 min rest between sets:\n- Goblet Squats: 4x8\n- Push-Press: 4x8\n- Bent-Over Rows: 4x8\n- Romanian Deadlift: 4x8\nEat calorie-dense meal 1-2 hrs before.'},
+    {icon:'🚶',name:'Light Cardio plus Core',tags:['walk','strength'],cal:'130-170 kcal',detail:'Part 1 - Easy Walk: 20 min\nPart 2 - Core Stability (15 min):\n- Dead Bug: 10 reps\n- Plank Variations: 3x30 sec\n- Bird Dog: 10 reps each side'},
+    {icon:'🏋',name:'Push Pull Session',tags:['strength'],cal:'210-260 kcal',detail:'Superset format:\nA1: Push-Ups 3x12 + A2: Dumbbell Rows 3x12\nB1: Shoulder Press 3x10 + B2: Face Pulls 3x15\nC1: Tricep Dips 3x10 + C2: Bicep Curls 3x12'},
+    {icon:'😴',name:'Rest and Recovery',tags:['rest'],cal:'--',detail:'Complete rest day:\n- Focus on sleep: 8-9 hours\n- Keep protein intake high (1.6-2 g per kg body weight)\n- Light walking is acceptable if restless'}
+  ],
+  maintain:[
+    {icon:'🚶',name:'Brisk Walking',tags:['walk','cardio'],cal:'120-160 kcal',detail:'30 min brisk walk (5-6 km/h)\n- Outdoor preferred: park, neighbourhood, or beach\n- Focus on consistent rhythm and steady breathing'},
+    {icon:'🏋',name:'Light Strength',tags:['strength'],cal:'150-190 kcal',detail:'2 rounds:\n- Squats: 15 reps\n- Push-Ups: 12 reps\n- Reverse Lunges: 10 reps each leg\n- Plank: 45 sec\n- Glute Bridges: 15 reps'},
+    {icon:'🧘',name:'Yoga Flow',tags:['yoga'],cal:'110-150 kcal',detail:'40-minute session:\n- Surya Namaskar: 8 rounds\n- Warrior series: 30 sec each\n- Tree Pose: 45 sec each side\n- Pranayama: 5 min\n- Savasana: 5 min'},
+    {icon:'🚴',name:'Cycling or Aerobics',tags:['cardio'],cal:'160-200 kcal',detail:'Option A - Cycling: 30 min at moderate resistance\nOption B - Aerobic Dance or Zumba: 30 min\nOption C - Elliptical: 25 min at steady resistance'},
+    {icon:'🏋',name:'Core and Flexibility',tags:['strength'],cal:'130-160 kcal',detail:'Core Circuit (20 min):\n- Crunches: 20 reps\n- Leg Raises: 15 reps\n- Plank: 45 sec\n- Side Plank: 30 sec each side\n- Russian Twists: 20 reps\nFlexibility (15 min): full-body stretch'},
+    {icon:'🚶',name:'Long Walk',tags:['walk'],cal:'150-200 kcal',detail:'45-60 min leisure or nature walk\n- Slow to moderate pace, mindful\n- Ideal for a weekend or lower-energy day'},
+    {icon:'😴',name:'Rest Day',tags:['rest'],cal:'--',detail:'Gentle activity:\n- Optional 20 min slow walk\n- 10-15 min gentle stretching\nSelf-care: Sleep 7-8 hours, hydrate well'}
+  ]
+};
+
+function patchExercise(plan,cond,bmi){if(!cond)return plan;var c=cond.toLowerCase();return plan.map(function(d){var e=Object.assign({},d);if(c.indexOf('thyroid')>=0)e.detail+='\nNote (Thyroid): Consistent daily exercise is critical.';if(c.indexOf('pcos')>=0)e.detail+='\nNote (PCOS): HIIT and strength training improve insulin sensitivity.';if(c.indexOf('diabetes')>=0)e.detail+='\nNote (Diabetes): Check blood glucose before and after exercise.';if(bmi>35&&d.tags.indexOf('rest')<0)e.detail+='\nNote: Prefer low-impact options if joint pain is present.';return e;});}
+
+// ── MAIN PAGE STATE ──
+var currentPlanData=[],originalPlanData=[],currentExPlan=[];
+
+function buildEditableTable(planData,prefix){
+  prefix=prefix||'';
+  var tbodyId=prefix?'patWeekBody':'editableWeekBody';
+  var tbody=document.getElementById(tbodyId);
+  if(!tbody)return;
+  var mealKeys=['B','L','S','D'],mealLabels=['Breakfast','Lunch','Eve Snack','Dinner'];
+  tbody.innerHTML=planData.map(function(row,ri){
+    var dt=new Date(row.date),dn=DAY_NAMES[(dt.getDay()+6)%7],ds=fmtDateShort(dt);
+    var onFocus=prefix?'setPatFocusedCell':'setFocusedCell';
+    var onBlur=prefix?'closePatMealEditor':'closeMealEditor';
+    var onSave=prefix?'savePatPlanEdits':'savePlanEdits';
+    var cells=mealKeys.map(function(m,mi){
+      var vid=prefix+'view_'+ri+'_'+m,cid=prefix+'cell_'+ri+'_'+m;
+      var lines=(row[m]||'').split('\n').filter(function(l){return l.trim();});
+      var viewHtml=lines.length>0?lines.map(function(l){return '<div class="item-line"><span class="item-dot">-</span><span>'+l+'</span></div>';}).join(''):'<div class="empty-hint">Click to add items</div>';
+      return '<td style="border-right:1px solid var(--border)">'
+        +'<div class="meal-view-cell" id="'+vid+'" onclick="'+(prefix?'openPatMealEditor':'openMealEditor')+'('+ri+',\''+m+'\',\''+dn+' '+mealLabels[mi]+'\')">'+viewHtml+'</div>'
+        +'<textarea class="meal-edit-ta" id="'+cid
+        +'" onfocus="'+onFocus+'(this,\''+dn+' - '+mealLabels[mi]+'\')"'
+        +' onblur="'+onBlur+'('+ri+',\''+m+'\')"'
+        +' onchange="'+onSave+'()">'+row[m]+'</textarea>'
+        +'</td>';
+    }).join('');
+    return '<tr><td class="day-cell"><div class="day-name">'+dn+'</div><div class="day-date">'+ds+'</div>'
+      +'<button class="day-reset-btn" onclick="'+(prefix?'resetPatDay':'resetDay')+'('+ri+')">Reset</button></td>'+cells+'</tr>';
+  }).join('');
+}
+
+// Main meal editors
+window.openMealEditor=function(ri,m){var view=document.getElementById('view_'+ri+'_'+m),ta=document.getElementById('cell_'+ri+'_'+m);if(view)view.style.display='none';if(ta){ta.style.display='block';ta.focus();}};
+window.closeMealEditor=function(ri,m){savePlanEdits();var ta=document.getElementById('cell_'+ri+'_'+m),view=document.getElementById('view_'+ri+'_'+m);if(!ta||!view)return;var lines=(ta.value||'').split('\n').filter(function(l){return l.trim();});view.innerHTML=lines.length>0?lines.map(function(l){return '<div class="item-line"><span class="item-dot">-</span><span>'+l+'</span></div>';}).join(''):'<div class="empty-hint">Click to add items</div>';view.style.display='block';ta.style.display='none';clearFocusedCell();};
+window.savePlanEdits=function(){currentPlanData=currentPlanData.map(function(row,ri){function g(m){var el=document.getElementById('cell_'+ri+'_'+m);return el?el.value:row[m];}return{date:row.date,B:g('B'),L:g('L'),S:g('S'),D:g('D')};});};
+window.resetDay=function(ri){if(ri<0||ri>=originalPlanData.length)return;currentPlanData[ri]=Object.assign({},originalPlanData[ri]);['B','L','S','D'].forEach(function(m){var ta=document.getElementById('cell_'+ri+'_'+m),view=document.getElementById('view_'+ri+'_'+m);if(ta)ta.value=currentPlanData[ri][m];if(view){var lines=(currentPlanData[ri][m]||'').split('\n').filter(function(l){return l.trim();});view.innerHTML=lines.length>0?lines.map(function(l){return '<div class="item-line"><span class="item-dot">-</span><span>'+l+'</span></div>';}).join(''):'<div class="empty-hint">Click to add items</div>';view.style.display='block';if(ta)ta.style.display='none';}});toast('Day reset.','info');};
+window.resetFullPlan=function(){currentPlanData=originalPlanData.map(function(r){return Object.assign({},r);});buildEditableTable(currentPlanData,'');focusedTextarea=null;document.getElementById('focusedIndicator').classList.remove('show');document.getElementById('panelHint').style.display='block';toast('Plan reset.','info');};
+
+// Main exercise
+function renderMainExercisePlan(){
+  document.getElementById('exercisePlan').innerHTML=currentExPlan.map(function(e,i){
+    var tags=e.tags.map(function(t){return '<span class="ex-tag tag-'+t+'">'+t+'</span>';}).join('');
+    return '<div class="ex-card"><div class="ex-icon-wrap">'+e.icon+'</div>'
+      +'<div class="ex-content"><div class="ex-header"><div><div class="ex-day">'+e.dayName+' &middot; '+fmtDateShort(e.date)+'</div><div class="ex-name">'+e.name+'</div></div>'
+      +'<div class="ex-actions"><button class="ex-edit-btn" id="exeditbtn_'+i+'" onclick="toggleExEdit('+i+')">Edit</button>'
+      +'<button class="ex-save-btn" id="exsavebtn_'+i+'" onclick="saveExEdit('+i+')">Save</button></div></div>'
+      +'<div class="ex-tags">'+tags+'<span class="ex-tag tag-kcal">&#128293; '+e.cal+'</span></div>'
+      +'<div class="ex-detail-view" id="exview_'+i+'">'+e.detail+'</div>'
+      +'<textarea class="ex-detail-edit" id="extarea_'+i+'" rows="6">'+e.detail+'</textarea>'
+      +'</div></div>';
+  }).join('');
+}
+window.toggleExEdit=function(i){document.getElementById('exview_'+i).style.display='none';var ta=document.getElementById('extarea_'+i);ta.style.display='block';ta.focus();document.getElementById('exeditbtn_'+i).style.display='none';document.getElementById('exsavebtn_'+i).style.display='inline-flex';};
+window.saveExEdit=function(i){var ta=document.getElementById('extarea_'+i),view=document.getElementById('exview_'+i);currentExPlan[i].detail=ta.value;view.textContent=ta.value;view.style.display='block';ta.style.display='none';document.getElementById('exeditbtn_'+i).style.display='inline-flex';document.getElementById('exsavebtn_'+i).style.display='none';toast('Saved!','success');};
+
+// ── PATIENT PAGE STATE ──
+var patPlanData=[],patOrigPlanData=[],patExPlanData=[];
+
+window.openPatMealEditor=function(ri,m){var view=document.getElementById('pat_view_'+ri+'_'+m),ta=document.getElementById('pat_cell_'+ri+'_'+m);if(view)view.style.display='none';if(ta){ta.style.display='block';ta.focus();}};
+window.closePatMealEditor=function(ri,m){savePatPlanEdits();var ta=document.getElementById('pat_cell_'+ri+'_'+m),view=document.getElementById('pat_view_'+ri+'_'+m);if(!ta||!view)return;var lines=(ta.value||'').split('\n').filter(function(l){return l.trim();});view.innerHTML=lines.length>0?lines.map(function(l){return '<div class="item-line"><span class="item-dot">-</span><span>'+l+'</span></div>';}).join(''):'<div class="empty-hint">Click to add items</div>';view.style.display='block';ta.style.display='none';clearPatFocusedCell();};
+window.savePatPlanEdits=function(){patPlanData=patPlanData.map(function(row,ri){function g(m){var el=document.getElementById('pat_cell_'+ri+'_'+m);return el?el.value:row[m];}return{date:row.date,B:g('B'),L:g('L'),S:g('S'),D:g('D')};});};
+window.resetPatDay=function(ri){if(ri<0||ri>=patOrigPlanData.length)return;patPlanData[ri]=Object.assign({},patOrigPlanData[ri]);['B','L','S','D'].forEach(function(m){var ta=document.getElementById('pat_cell_'+ri+'_'+m),view=document.getElementById('pat_view_'+ri+'_'+m);if(ta)ta.value=patPlanData[ri][m];if(view){var lines=(patPlanData[ri][m]||'').split('\n').filter(function(l){return l.trim();});view.innerHTML=lines.length>0?lines.map(function(l){return '<div class="item-line"><span class="item-dot">-</span><span>'+l+'</span></div>';}).join(''):'<div class="empty-hint">Click to add items</div>';view.style.display='block';if(ta)ta.style.display='none';}});toast('Day reset.','info');};
+window.resetPatFullPlan=function(){patPlanData=patOrigPlanData.map(function(r){return Object.assign({},r);});buildEditableTable(patPlanData,'pat_');patFocusedTA=null;var ind=document.getElementById('patFocusedIndicator'),hint=document.getElementById('patPanelHint');if(ind)ind.classList.remove('show');if(hint)hint.style.display='block';toast('Plan reset.','info');};
+
+function renderPatExercisePlan(){
+  var el=document.getElementById('patExercisePlan');if(!el)return;
+  el.innerHTML=patExPlanData.map(function(e,i){
+    var tags=e.tags.map(function(t){return '<span class="ex-tag tag-'+t+'">'+t+'</span>';}).join('');
+    return '<div class="ex-card"><div class="ex-icon-wrap">'+e.icon+'</div>'
+      +'<div class="ex-content"><div class="ex-header"><div><div class="ex-day">'+e.dayName+' &middot; '+fmtDateShort(e.date)+'</div><div class="ex-name">'+e.name+'</div></div>'
+      +'<div class="ex-actions"><button class="ex-edit-btn" id="patexeditbtn_'+i+'" onclick="togglePatExEdit('+i+')">Edit</button>'
+      +'<button class="ex-save-btn" id="patexsavebtn_'+i+'" onclick="savePatExEdit('+i+')">Save</button></div></div>'
+      +'<div class="ex-tags">'+tags+'<span class="ex-tag tag-kcal">&#128293; '+e.cal+'</span></div>'
+      +'<div class="ex-detail-view" id="pat_exview_'+i+'">'+e.detail+'</div>'
+      +'<textarea class="ex-detail-edit" id="pat_extarea_'+i+'" rows="6">'+e.detail+'</textarea>'
+      +'</div></div>';
+  }).join('');
+}
+window.togglePatExEdit=function(i){document.getElementById('pat_exview_'+i).style.display='none';var ta=document.getElementById('pat_extarea_'+i);ta.style.display='block';ta.focus();document.getElementById('patexeditbtn_'+i).style.display='none';document.getElementById('patexsavebtn_'+i).style.display='inline-flex';};
+window.savePatExEdit=function(i){var ta=document.getElementById('pat_extarea_'+i),view=document.getElementById('pat_exview_'+i);patExPlanData[i].detail=ta.value;view.textContent=ta.value;view.style.display='block';ta.style.display='none';document.getElementById('patexeditbtn_'+i).style.display='inline-flex';document.getElementById('patexsavebtn_'+i).style.display='none';toast('Saved!','success');};
+
+// ── CALCULATE ──
+window.calculateDiet=function(){
+  if(!validateAll()){toast('Please fix highlighted fields.','error');return;}
+  var g=document.getElementById('gender').value,age=+document.getElementById('age').value,w=+document.getElementById('weight').value,h=getHeightCm(),tw=+document.getElementById('targetWeight').value;
+  var tdRaw=document.getElementById('targetDays').value,td=tdRaw&&+tdRaw>0?+tdRaw:90,act=+document.getElementById('activity').value;
+  var cond=document.getElementById('medCondition').value||'',patName=document.getElementById('patientName').value.trim()||'Patient';
+  var startDate=document.getElementById('visitDate').value||todayStr;
+  var bmr=g==='male'?66+(13.7*w)+(5*h)-(6.8*age):655+(9.6*w)+(1.8*h)-(4.7*age);
+  var tcr=bmr*act,pc=w*4,np=tcr-pc,cc=np*0.6,fc=np*0.4;
+  var bmi=w/((h/100)*(h/100)),ibw=22*((h/100)*(h/100)),diff=w-tw,water=(w*0.033).toFixed(1);
+  var goalType,goalLabel,planKcal;
+  if(diff>0.5){goalType='lose';goalLabel='Lose '+diff.toFixed(1)+' kg in '+td+' days';planKcal=Math.max(1200,Math.round(tcr-Math.min(750,Math.round(diff*7700/td))));}
+  else if(diff<-0.5){goalType='gain';goalLabel='Gain '+Math.abs(diff).toFixed(1)+' kg in '+td+' days';planKcal=Math.round(tcr+Math.min(700,Math.round(Math.abs(diff)*7700/td)));}
+  else{goalType='maintain';goalLabel='Maintain current weight';planKcal=Math.round(tcr);}
+  var planPC=Math.round(w*4),planNP=planKcal-planPC,planCC=Math.round(planNP*0.6),planFC=Math.round(planNP*0.4);
+  var planCG=Math.round(planCC/4),planFG=Math.round(planFC/9),planPG=Math.round(w);
+  var totalMK=planPC+planCC+planFC,pPct=Math.round(planPC/totalMK*100),cPct=Math.round(planCC/totalMK*100),fPct=100-pPct-cPct;
+  document.getElementById('r-bmr').textContent=Math.round(bmr);document.getElementById('r-tcr').textContent=Math.round(tcr);
+  document.getElementById('r-pc').textContent=planPC;document.getElementById('r-pg-g').textContent=planPG+' g';
+  document.getElementById('r-np').textContent=planNP;document.getElementById('r-cc').textContent=planCC;document.getElementById('r-cg-g').textContent=planCG+' g';
+  document.getElementById('r-fc').textContent=planFC;document.getElementById('r-fg-g').textContent=planFG+' g';
+  document.getElementById('r-water').textContent=water;document.getElementById('r-ibw').textContent=Math.round(ibw);
+  document.getElementById('curW').textContent=w;document.getElementById('tgtW').textContent=tw;
+  document.getElementById('diffW').textContent=Math.abs(diff).toFixed(1);document.getElementById('dailyGoal').textContent=planKcal;
+  var pct=Math.abs(diff)<0.1?100:0;document.getElementById('progressRing').style.strokeDashoffset=282-(282*pct/100);document.getElementById('ringPct').textContent=pct+'%';
+  document.getElementById('bmiVal').textContent=bmi.toFixed(1);
+  var bmiCat,bmiColor,bmiLeft;
+  if(bmi<18.5){bmiCat='Underweight';bmiColor='var(--info)';bmiLeft='10%';}else if(bmi<25){bmiCat='Normal Weight';bmiColor='var(--success)';bmiLeft='30%';}else if(bmi<30){bmiCat='Overweight';bmiColor='var(--accent)';bmiLeft='60%';}else{bmiCat='Obese';bmiColor='var(--danger)';bmiLeft='88%';}
+  document.getElementById('bmiCat').textContent=bmiCat;document.getElementById('bmiCat').style.color=bmiColor;document.getElementById('bmiMarker').style.left=bmiLeft;
+  document.getElementById('bmiAdvice').textContent=bmiAdviceText(bmi);
+  document.getElementById('bar-p').style.width=pPct+'%';document.getElementById('bar-p').textContent=pPct>8?pPct+'%':'';
+  document.getElementById('bar-c').style.width=cPct+'%';document.getElementById('bar-c').textContent=cPct>8?cPct+'%':'';
+  document.getElementById('bar-f').style.width=fPct+'%';document.getElementById('bar-f').textContent=fPct>8?fPct+'%':'';
+  document.getElementById('bar-p-pct').textContent=pPct;document.getElementById('bar-c-pct').textContent=cPct;document.getElementById('bar-f-pct').textContent=fPct;
+  var planStartRaw=new Date(startDate);planStartRaw.setDate(planStartRaw.getDate()+1);var planStartStr=planStartRaw.toISOString().split('T')[0];
+  var sd=new Date(planStartStr),ed=addDays(planStartStr,6);
+  document.getElementById('planStartDate').textContent=fmtDate(sd);document.getElementById('planEndDate').textContent=fmtDate(ed);
+  document.getElementById('planDailyKcal').textContent=planKcal;document.getElementById('planGoalLabel').textContent=goalLabel;
+  document.getElementById('planPatientLabel').textContent='Patient: '+patName+' | '+goalLabel;
+  document.getElementById('planChartPeriod').textContent=fmtDate(sd)+' to '+fmtDate(ed);
+  document.getElementById('planChartKcal').textContent='Daily Target: '+planKcal+' kcal/day';
+  document.getElementById('planHeading').textContent='7-Day Diet Plan - '+patName;
+  document.getElementById('exHeading').textContent='7-Day Exercise Plan - '+patName;
+  var weekMeals=MEAL_PLANS[goalType].map(function(d){return{B:d.B,L:d.L,S:d.S,D:d.D};});
+  weekMeals=applyConditionPatch(weekMeals,cond);
+  currentPlanData=weekMeals.map(function(m,i){return{date:addDays(planStartStr,i).toISOString().split('T')[0],B:m.B,L:m.L,S:m.S,D:m.D};});
+  originalPlanData=currentPlanData.map(function(r){return Object.assign({},r);});
+  buildEditableTable(currentPlanData,'');
+  var mPC=planPC/4,mCC=planCC/4,mFC=planFC/4,mPG=planPG/4,mCG=planCG/4,mFG=planFG/4;
+  ['breakfast','lunch','snack','dinner'].forEach(function(id,i){var f0=[weekMeals[0].B,weekMeals[0].L,weekMeals[0].S,weekMeals[0].D];document.getElementById('meal-'+id).innerHTML='<div class="meal-macro-row"><span class="meal-macro-key">Protein</span><div><div class="meal-macro-kcal">'+Math.round(mPC)+' kcal</div><div class="meal-macro-g">'+Math.round(mPG)+' g</div></div></div><div class="meal-macro-row"><span class="meal-macro-key">Carbs</span><div><div class="meal-macro-kcal">'+Math.round(mCC)+' kcal</div><div class="meal-macro-g">'+Math.round(mCG)+' g</div></div></div><div class="meal-macro-row"><span class="meal-macro-key">Fat</span><div><div class="meal-macro-kcal">'+Math.round(mFC)+' kcal</div><div class="meal-macro-g">'+Math.round(mFG)+' g</div></div></div><div class="meal-macro-row" style="border:none"><span class="meal-macro-key" style="color:var(--primary);font-weight:800">Total</span><div class="meal-macro-kcal" style="color:var(--primary)">'+Math.round(mPC+mCC+mFC)+' kcal</div></div><div class="meal-foods">'+f0[i].split('\n')[0]+'...</div>';});
+  currentExPlan=EXERCISE_PLANS[goalType].map(function(d,i){var dd=addDays(planStartStr,i);return Object.assign({},d,{date:dd,dayName:DAY_NAMES[(dd.getDay()+6)%7]});});
+  currentExPlan=patchExercise(currentExPlan,cond,bmi);
+  renderMainExercisePlan();
+  buildAdvice(cond,water,diff,td,tw,goalType,planKcal);
+  var rs=document.getElementById('results-section');rs.classList.add('visible');
+  setTimeout(function(){rs.scrollIntoView({behavior:'smooth',block:'start'});},100);
+  toast('7-Day plan generated for '+patName+'!','success');
+  saveDraft({gender:g,dob:document.getElementById('dob').value,age:age,weight:w,height:h,targetWeight:tw,targetDays:tdRaw||'',activity:act});
+};
+
+function bmiAdviceText(bmi){if(bmi<18.5)return'Focus on nutrient-dense foods with adequate caloric surplus. Include full-fat milk, paneer and dry fruits.';if(bmi<25)return'You are within the healthy BMI range. Maintain with balanced meals and regular physical activity.';if(bmi<30)return'Moderate calorie deficit recommended. Increase dietary fibre and reduce refined carbohydrates.';return'Medical guidance strongly advised. Strict portion control and consistent activity are essential.';}
+function buildAdvice(cond,water,diff,td,tw,goalType,planKcal){var html='<div class="advice-box green">Hydration: Drink at least <strong>'+water+' litres</strong> of water per day.</div>';var c=(cond||'').toLowerCase();if(c.indexOf('diabetes')>=0)html+='<div class="advice-box" style="margin-top:9px">Diabetes: Avoid sugary drinks, white rice and maida. Prefer low-GI options. Monitor post-meal glucose.</div>';if(c.indexOf('pcos')>=0)html+='<div class="advice-box purple" style="margin-top:9px">PCOS: Low-GI, high-fibre diet. Include flaxseeds daily. Anti-inflammatory spices: turmeric, ginger.</div>';if(c.indexOf('thyroid')>=0)html+='<div class="advice-box blue" style="margin-top:9px">Thyroid: Adequate iodine via iodised salt and dairy. Avoid raw cruciferous vegetables. Take medication 30 min before breakfast.</div>';var gt=goalType==='lose'?'Calorie deficit plan: <strong>'+planKcal+'</strong> kcal/day.':goalType==='gain'?'Calorie surplus plan: <strong>'+planKcal+'</strong> kcal/day.':'Maintenance: <strong>'+planKcal+'</strong> kcal/day.';html+='<div class="advice-box blue" style="margin-top:9px">Goal: '+gt+' Follow-up after 7 days for the next week plan.</div>';html+='<div class="advice-box" style="margin-top:9px">Tips: Eat mindfully, no screens during meals. Include fermented foods daily. Never skip breakfast.</div>';document.getElementById('adviceBody').innerHTML=html;}
+
+// ── PATIENT PAGE ──
+window.openPatientPage=function(id){
+  var recs=getRecords(),rec=recs.find(function(r){return r.id===id;});if(!rec)return;
+  var logKey='drHasiLog_'+id,log=[];try{log=JSON.parse(localStorage.getItem(logKey)||'[]');}catch(e){}
+  var startMs=log.length>0?new Date(log[0].date).getTime():new Date(rec.date).getTime();
+  var daysOnPlan=Math.floor((Date.now()-startMs)/(1000*60*60*24)),weeksCompleted=Math.floor(daysOnPlan/7);
+  var lastW=log.length>0?log[log.length-1].weight:rec.weight;
+  var ageStr=rec.dob?(function(){var a=calcAgeFromDob(rec.dob);return a?a.years+' yrs':rec.age+' yrs';})():(rec.age?rec.age+' yrs':'-');
+  var html='<div class="patient-hero"><div class="avatar">&#128100;</div><div><h1>'+rec.name+'</h1>'
+    +'<p>'+(rec.condition||'No condition noted')+' - DOB: '+(rec.dob||'-')+' ('+ageStr+')</p>'
+    +'<div class="progress-chips"><div class="chip">'+daysOnPlan+' days on plan</div><div class="chip">'+weeksCompleted+' week'+(weeksCompleted!==1?'s':'')+' done</div>'
+    +'<div class="chip">Start: '+rec.weight+'kg - Now: '+lastW+'kg - Target: '+rec.targetWeight+'kg</div></div>'
+    +'</div><div style="margin-left:auto"><button class="btn btn-sm btn-outline" style="color:#fff;border-color:rgba(255,255,255,.5)" onclick="showPage(\'main\')">Back</button></div></div>';
+
+  html+='<div class="card" style="margin-bottom:14px"><div class="card-header"><div class="icon">&#9999;</div><h2>Week '+(weeksCompleted+1)+' Check-in</h2></div><div class="card-body">'
+    +'<div class="form-row"><div class="form-group"><label>Check-in Date</label><input type="date" id="logDate" value="'+new Date().toISOString().split('T')[0]+'" max="'+todayStr+'"/></div>'
+    +'<div class="form-group"><label>Current Weight (kg) *</label><input type="number" id="logWeight" placeholder="e.g. 63.5" step="0.1" value="'+lastW+'"/></div></div>'
+    +'<div class="form-row"><div class="form-group"><label style="color:var(--accent)">Target Weight (kg) *</label><input type="number" id="logTargetWeight" placeholder="e.g. 58" step="0.1" value="'+rec.targetWeight+'"/></div>'
+    +'<div class="form-group"><label>Target in Days (optional)</label><input type="number" id="logTargetDays" placeholder="e.g. 90" value="'+(rec.targetDays||'')+'"/></div></div>'
+    +'<div class="form-row"><div class="form-group"><label>Activity Level</label><select id="logActivity"><option value="'+rec.activity+'" selected>Same as before ('+rec.activity+')</option><option value="1.2">Sedentary (1.2)</option><option value="1.375">Lightly active (1.375)</option><option value="1.55">Moderately active (1.55)</option><option value="1.725">Very active (1.725)</option><option value="1.9">Extremely active (1.9)</option></select></div>'
+    +'<div class="form-group"><label>Feedback and Symptoms</label><input type="text" id="logNotes" placeholder="Energy, digestion, compliance..."/></div></div>'
+    +'<div class="btn-group"><button class="btn btn-primary" onclick="saveLog('+id+')">&#128190; Save Check-in &amp; Generate Week '+(weeksCompleted+2)+' Plan</button></div>'
+    +'</div></div>';
+
+  html+='<div class="card" style="margin-bottom:14px"><div class="card-header"><div class="icon">&#128201;</div><h2>Weight Progress Log</h2></div><div class="card-body">'+(log.length===0?'<p style="color:var(--text-muted);text-align:center;padding:16px">No check-ins yet.</p>':renderLogTable(log,rec))+'</div></div>';
+  html+='<div id="nextWeekPlanSection"></div>';
+  document.getElementById('patientPageContent').innerHTML=html;
+  showPage('patient');
+};
+
+function renderLogTable(log,rec){
+  var rows=log.slice().reverse().map(function(entry,i,arr){
+    var prev=arr[i+1],delta=prev?(+(entry.weight)-+(prev.weight)):null;
+    var dh=delta===null?'<span style="color:var(--text-muted)">-</span>':delta<0?'<span class="delta-pos">down '+Math.abs(delta).toFixed(1)+' kg</span>':'<span class="delta-neg">up '+Math.abs(delta).toFixed(1)+' kg</span>';
+    return '<tr><td>'+entry.date+'</td><td><strong>'+entry.weight+' kg</strong></td><td>'+(entry.targetWeight||rec.targetWeight)+' kg</td><td>'+dh+'</td><td style="font-size:11px;color:var(--text-muted)">'+(entry.notes||'-')+'</td></tr>';
+  }).join('');
+  return '<div style="overflow-x:auto"><table class="log-table"><thead><tr><th>Date</th><th>Weight</th><th>Target</th><th>Change</th><th>Notes</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+    +'<div style="margin-top:7px;font-size:12px;color:var(--text-muted)">Total change: <strong>'+((+(log[log.length-1].weight))-(+(log[0].weight))).toFixed(1)+' kg</strong> over '+log.length+' check-ins</div>';
+}
+
+window.saveLog=function(patientId){
+  var wt=document.getElementById('logWeight').value,dt=document.getElementById('logDate').value,tw=document.getElementById('logTargetWeight').value;
+  if(!wt||!dt||!tw){toast('Enter weight, target weight and date.','error');return;}
+  var logKey='drHasiLog_'+patientId,log=[];try{log=JSON.parse(localStorage.getItem(logKey)||'[]');}catch(e){}
+  var entry={date:dt,weight:+wt,targetWeight:+tw,notes:document.getElementById('logNotes').value||'',activity:document.getElementById('logActivity').value,targetDays:document.getElementById('logTargetDays').value||''};
+  log.push(entry);localStorage.setItem(logKey,JSON.stringify(log));
+  var recs=getRecords(),idx=recs.findIndex(function(r){return r.id===patientId;});
+  if(idx>-1){recs[idx].weight=wt;recs[idx].activity=entry.activity;recs[idx].targetWeight=tw;if(entry.targetDays)recs[idx].targetDays=entry.targetDays;saveRecords(recs);}
+  toast('Check-in saved! Generating next week plan...','success');
+  generatePatientNextWeekPlan(patientId,entry);
+};
+
+// ── GENERATE PATIENT NEXT WEEK PLAN (FULL INTERACTIVE) ──
+window.generatePatientNextWeekPlan=function(patientId,entry){
+  var recs=getRecords(),rec=recs.find(function(r){return r.id===patientId;});if(!rec)return;
+  var newW=+entry.weight,tw=+entry.targetWeight,act=+entry.activity;
+  var tdRaw=entry.targetDays||rec.targetDays||'',td=tdRaw&&+tdRaw>0?+tdRaw:90;
+  var h=+rec.height,age=+rec.age,g=rec.gender,cond=rec.condition||'';
+  var bmr=g==='male'?66+(13.7*newW)+(5*h)-(6.8*age):655+(9.6*newW)+(1.8*h)-(4.7*age);
+  var tcr=bmr*act,diff=newW-tw,bmi=newW/((h/100)*(h/100));
+  var goalType,planKcal,goalLabel;
+  if(diff>0.5){goalType='lose';planKcal=Math.max(1200,Math.round(tcr-Math.min(750,Math.round(Math.abs(diff)*7700/td))));goalLabel='Lose '+diff.toFixed(1)+' kg';}
+  else if(diff<-0.5){goalType='gain';planKcal=Math.round(tcr+Math.min(700,Math.round(Math.abs(diff)*7700/td)));goalLabel='Gain '+Math.abs(diff).toFixed(1)+' kg';}
+  else{goalType='maintain';planKcal=Math.round(tcr);goalLabel='Maintain weight';}
+
+  var weekMeals=MEAL_PLANS[goalType].map(function(d){return{B:d.B,L:d.L,S:d.S,D:d.D};});
+  weekMeals=applyConditionPatch(weekMeals,cond);
+  var nextStart=new Date(entry.date);nextStart.setDate(nextStart.getDate()+1);
+  var nextStartStr=nextStart.toISOString().split('T')[0];
+
+  patPlanData=weekMeals.map(function(m,i){return{date:addDays(nextStartStr,i).toISOString().split('T')[0],B:m.B,L:m.L,S:m.S,D:m.D};});
+  patOrigPlanData=patPlanData.map(function(r){return Object.assign({},r);});
+
+  var exBase=EXERCISE_PLANS[goalType].map(function(d){return Object.assign({},d);});
+  exBase=patchExercise(exBase,cond,bmi);
+  patExPlanData=exBase.map(function(e,i){var dd=addDays(nextStartStr,i);return Object.assign({},e,{date:dd,dayName:DAY_NAMES[(dd.getDay()+6)%7]});});
+
+  var logKey='drHasiLog_'+patientId,log=[];try{log=JSON.parse(localStorage.getItem(logKey)||'[]');}catch(e){}
+  var weeksCompleted=Math.floor(log.length>0?(Date.now()-new Date(log[0].date).getTime())/(1000*60*60*24*7):0);
+  var sdStr=fmtDate(nextStart),edStr=fmtDate(addDays(nextStartStr,6));
+
+  var el=document.getElementById('nextWeekPlanSection');if(!el)return;
+  el.innerHTML=
+    '<div style="background:var(--primary);color:#fff;padding:14px 18px;border-radius:var(--radius) var(--radius) 0 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">'
+      +'<div><div style="font-size:15px;font-weight:800">Week '+(weeksCompleted+2)+' Plan - '+rec.name+'</div>'
+      +'<div style="font-size:11px;opacity:.9;margin-top:2px">Weight: '+newW+' kg | Target: '+tw+' kg | '+planKcal+' kcal/day | '+goalLabel+'</div></div>'
+      +'<div style="text-align:right;font-size:11px;opacity:.88">'+sdStr+' to '+edStr+'</div>'
+    +'</div>'
+    +'<div style="background:var(--primary-xlight);border:1px solid var(--border);border-radius:0 0 var(--radius) var(--radius);padding:9px 13px;margin-bottom:12px;font-size:12px;display:flex;gap:9px;flex-wrap:wrap;align-items:center">'
+      +'<span>Period: <strong>'+sdStr+'</strong> to <strong>'+edStr+'</strong></span>'
+      +'<span>|</span><span>Target: <strong>'+planKcal+'</strong> kcal/day</span>'
+      +'<div style="margin-left:auto"><button class="btn btn-sm btn-outline" onclick="resetPatFullPlan()">Reset All Days</button></div>'
+    +'</div>'
+    +'<div class="plan-workspace">'
+      +'<div>'
+        +'<div class="focused-indicator" id="patFocusedIndicator">Editing: <strong id="patFocusedCellName">-</strong> - Click a food to add it</div>'
+        +'<div class="plan-chart-wrap">'
+          +'<div class="plan-chart-header"><div><h2>7-Day Diet Plan</h2></div></div>'
+          +'<div style="overflow-x:auto"><table class="plan-table"><thead><tr>'
+            +'<th style="background:var(--primary-xlight);color:var(--primary);border-bottom:2px solid var(--primary);width:90px">Day</th>'
+            +'<th style="background:#fff4e8;color:#b05800;border-bottom:2px solid #f0a500">Breakfast<br><small>7:30-8:30</small></th>'
+            +'<th style="background:#e8f5f3;color:#1e6b5e;border-bottom:2px solid var(--primary)">Lunch<br><small>12:30-1:30</small></th>'
+            +'<th style="background:#fffbe6;color:#7a6000;border-bottom:2px solid #d4b800">Eve Snack<br><small>4:00-5:00</small></th>'
+            +'<th style="background:#f3eeff;color:#4e2da0;border-bottom:2px solid #7f53ac">Dinner<br><small>7:00-8:00</small></th>'
+          +'</tr></thead><tbody id="patWeekBody"></tbody></table></div>'
+          +'<div class="plan-footer-note">For professional dietary planning use only - Dr. Hasi Bagadia Clinic</div>'
+        +'</div>'
+        +'<div style="margin-top:7px;font-size:11px;color:var(--text-muted)">Click any cell to edit - Use food panel to add items</div>'
+      +'</div>'
+      +'<div class="food-panel" style="position:relative;top:0;max-height:600px">'
+        +'<div class="food-panel-header"><h3>Food Reference Panel</h3><p>Click item to add to selected cell</p></div>'
+        +'<div class="food-panel-search"><span class="sp-icon">&#128269;</span><input type="text" id="patPanelSearch" placeholder="Search foods..." oninput="renderPatientPanel()"/></div>'
+        +'<div class="food-panel-cats" id="patPanelCats"></div>'
+        +'<div class="copy-hint" id="patPanelHint">Select a meal cell first</div>'
+        +'<div class="food-panel-list" id="patPanelList"></div>'
+      +'</div>'
+    +'</div>'
+    +'<div class="section-title" style="margin-top:22px">7-Day Exercise Plan</div>'
+    +'<div class="ex-grid" id="patExercisePlan"></div>'
+    +'<div style="margin-top:18px;padding:14px 0 4px;border-top:2px solid var(--border);display:flex;justify-content:flex-end;align-items:center;gap:12px">'
+      +'<span style="font-size:12px;color:var(--text-muted)">Review and edit the plan above, then save.</span>'
+      +'<button class="btn btn-accent" onclick="savePatNextWeekPlan('+patientId+')" style="font-size:14px;padding:11px 22px">&#128190; Save Week Plan</button>'
+    +'</div>';
+
+  buildEditableTable(patPlanData,'pat_');
+  renderPatExercisePlan();
+  initPatientPanel();
+  setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'});},100);
+};
+
+// ── SAVE PATIENT NEXT WEEK PLAN ──
+window.savePatNextWeekPlan = function(patientId) {
+  // Flush any open diet cell edits
+  savePatPlanEdits();
+  // Flush any open exercise edits
+  patExPlanData.forEach(function(_, i) {
+    var ta = document.getElementById('pat_extarea_' + i);
+    var view = document.getElementById('pat_exview_' + i);
+    var editBtn = document.getElementById('patexeditbtn_' + i);
+    var saveBtn = document.getElementById('patexsavebtn_' + i);
+    if (ta && ta.style.display !== 'none') {
+      patExPlanData[i].detail = ta.value;
+      if (view) { view.textContent = ta.value; view.style.display = 'block'; }
+      ta.style.display = 'none';
+      if (editBtn) editBtn.style.display = 'inline-flex';
+      if (saveBtn) saveBtn.style.display = 'none';
+    }
+  });
+  try {
+    var saveKey = 'drHasiPatWeekPlan_' + patientId;
+    localStorage.setItem(saveKey, JSON.stringify({
+      savedAt: new Date().toISOString(),
+      planData: patPlanData,
+      exPlan: patExPlanData.map(function(e) {
+        return { icon:e.icon, name:e.name, tags:e.tags, cal:e.cal, detail:e.detail, dayName:e.dayName };
+      })
+    }));
+    toast('Week plan saved successfully!', 'success');
+  } catch(e) {
+    toast('Could not save plan. Storage may be full.', 'error');
+  }
+};
+
+// ── PATIENT CRUD ──
+window.savePatient=function(){
+  var name=document.getElementById('patientName').value.trim();if(!name){toast('Enter patient name first.','error');return;}
+  var h=getHeightCm();
+  var rec={id:Date.now(),name:name,date:document.getElementById('visitDate').value,condition:document.getElementById('medCondition').value,notes:document.getElementById('notes').value,gender:document.getElementById('gender').value,dob:document.getElementById('dob').value,age:+document.getElementById('age').value||0,weight:document.getElementById('weight').value,height:h,heightUnit:document.querySelector('input[name=heightUnit]:checked').value,heightFt:document.getElementById('heightFt').value,heightIn:document.getElementById('heightIn').value,heightCm:document.getElementById('heightCm').value,targetWeight:document.getElementById('targetWeight').value,targetDays:document.getElementById('targetDays').value,activity:document.getElementById('activity').value};
+  var recs=getRecords(),idx=recs.findIndex(function(r){return r.name===name&&r.date===rec.date;});
+  if(idx>-1)recs[idx]=Object.assign({},recs[idx],rec,{id:recs[idx].id});else recs.unshift(rec);
+  saveRecords(recs);renderRecords();populateDropdown();toast('"'+name+'" saved!','success');
+};
+function getRecords(){try{return JSON.parse(localStorage.getItem('drHasiPatients')||'[]');}catch(e){return[];}}
+function saveRecords(r){localStorage.setItem('drHasiPatients',JSON.stringify(r));}
+function renderRecords(){
+  var recs=getRecords(),el=document.getElementById('recordList');
+  if(!recs.length){el.innerHTML='<p style="color:var(--text-muted);font-size:13px">No saved patients yet.</p>';return;}
+  el.innerHTML=recs.map(function(r){
+    var logKey='drHasiLog_'+r.id,log=[];try{log=JSON.parse(localStorage.getItem(logKey)||'[]');}catch(e){}
+    var lastW=log.length>0?log[log.length-1].weight:r.weight;
+    var ageStr=r.dob?(function(){var a=calcAgeFromDob(r.dob);return a?a.years+' yrs':(r.age||'-')+'';})():(r.age?r.age+' yrs':'-');
+    return '<div class="record-item"><div style="flex:1;min-width:0"><h4 style="font-size:13px;font-weight:700;color:var(--text)">'+r.name+'</h4>'
+      +'<p style="font-size:11px;color:var(--text-muted);margin-top:2px">'+r.date+' - '+(r.condition||'-')+' - Age '+ageStr+' - Start: '+r.weight+'kg - Now: '+lastW+'kg - Target: '+r.targetWeight+'kg - '+log.length+' check-in'+(log.length!==1?'s':'')+'</p></div>'
+      +'<div style="display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0"><button class="btn btn-sm btn-primary" onclick="openPatientPage('+r.id+')">Open</button><button class="btn btn-sm btn-outline" onclick="loadById('+r.id+')">Edit</button><button class="btn btn-sm btn-danger" onclick="deleteRecord('+r.id+')">Delete</button></div></div>';
+  }).join('');
+}
+function populateDropdown(){var recs=getRecords(),sel=document.getElementById('loadRecord'),cur=sel.value;sel.innerHTML='<option value="">Select patient</option>'+recs.map(function(r){return '<option value="'+r.id+'">'+r.name+' - '+r.date+'</option>';}).join('');if(cur)sel.value=cur;}
+window.loadPatient=function(){var id=+document.getElementById('loadRecord').value;if(!id)return;loadById(id);};
+window.loadById=function(id){
+  var rec=getRecords().find(function(r){return r.id===id;});if(!rec)return;
+  document.getElementById('patientName').value=rec.name;document.getElementById('visitDate').value=rec.date;
+  document.getElementById('medCondition').value=rec.condition||'';document.getElementById('notes').value=rec.notes||'';
+  document.getElementById('gender').value=rec.gender||'';
+  document.getElementById('dob').value=rec.dob||'';window.updateAgeDisplay();
+  if(rec.heightUnit==='fi'){document.querySelector('input[name=heightUnit][value=fi]').checked=true;switchHeight('fi');document.getElementById('heightFt').value=rec.heightFt||'';document.getElementById('heightIn').value=rec.heightIn||'';}
+  else{document.querySelector('input[name=heightUnit][value=cm]').checked=true;switchHeight('cm');document.getElementById('heightCm').value=rec.heightCm||rec.height||'';}
+  document.getElementById('targetWeight').value=rec.targetWeight;document.getElementById('targetDays').value=rec.targetDays||'';document.getElementById('activity').value=rec.activity;
+  document.getElementById('loadRecord').value=id;toast('Loaded: '+rec.name,'info');window.scrollTo({top:0,behavior:'smooth'});
+};
+var _pendingDeleteId=null;
+window.deleteRecord=function(id){var rec=getRecords().find(function(r){return r.id===id;});_pendingDeleteId=id;document.getElementById('deletePatientName').textContent=rec?'"'+rec.name+'"':'this patient';document.getElementById('deleteModal').classList.add('show');};
+window.confirmDeleteRecord=function(){if(!_pendingDeleteId)return;saveRecords(getRecords().filter(function(r){return r.id!==_pendingDeleteId;}));localStorage.removeItem('drHasiLog_'+_pendingDeleteId);_pendingDeleteId=null;document.getElementById('deleteModal').classList.remove('show');renderRecords();populateDropdown();toast('Record deleted.','info');};
+window.confirmClear=function(){document.getElementById('clearModal').classList.add('show');};
+window.closeModal=function(){document.getElementById('clearModal').classList.remove('show');};
+window.clearForm=function(){['patientName','visitDate','medCondition','notes','gender','dob','weight','heightCm','heightFt','heightIn','targetWeight','targetDays','activity'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});var adEl=document.getElementById('ageDisplay');if(adEl)adEl.style.display='none';var ageEl=document.getElementById('age');if(ageEl)ageEl.value='';document.getElementById('visitDate').value=todayStr;switchHeight('cm');document.querySelector('input[name=heightUnit][value=cm]').checked=true;document.getElementById('results-section').classList.remove('visible');document.getElementById('loadRecord').value='';document.querySelectorAll('.error').forEach(function(e){e.classList.remove('error');});document.querySelectorAll('.error-msg.show').forEach(function(e){e.classList.remove('show');});localStorage.removeItem('drHasiDraft');closeModal();toast('Form cleared.','info');};
+function saveDraft(data){try{localStorage.setItem('drHasiDraft',JSON.stringify(Object.assign({},data,{ts:Date.now()})));}catch(e){}}
+
+})();
+</script>
+</body>
+</html>
